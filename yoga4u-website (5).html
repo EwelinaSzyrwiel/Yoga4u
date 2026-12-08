@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yoga4U</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Yoga, pranayama and retreats with Ewelina Szyrwiel. London classes and 2027 retreats in Poland, Spain and the UK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap">
+<style>
+/* Layout: one calm vertical breath — wide airy bands, an arched hero image with a breathing guide, destinations as tabs, classes as an expandable grid. */
+:root{
+  --bg:#F1F3EE;        /* pale stone-sage ground */
+  --surface:#E5E9E1;   /* raised band */
+  --card:#FAFBF8;
+  --ink:#17201B;       /* deep forest ink */
+  --muted:#59645C;
+  --line:#CDD4CA;
+  --accent:#36614D;    /* eucalyptus */
+  --accent-ink:#F4F7F2;
+  --glow:#E7B567;      /* dawn */
+  --ph-a:#DCE3D9; --ph-b:#CFD8CC;
+  --display:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:22px;
+  --wrap:1180px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111713;--surface:#18201B;--card:#1C2520;--ink:#E7ECE5;--muted:#9BA79E;--line:#2C3830;
+  --accent:#8EC0A6;--accent-ink:#0F1A14;--glow:#E2B062;--ph-a:#1E2822;--ph-b:#24302A;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111713;--surface:#18201B;--card:#1C2520;--ink:#E7ECE5;--muted:#9BA79E;--line:#2C3830;
+  --accent:#8EC0A6;--accent-ink:#0F1A14;--glow:#E2B062;--ph-a:#1E2822;--ph-b:#24302A;color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(72px,10vw,128px)}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+h3{font-size:clamp(1.4rem,2.4vw,1.8rem);letter-spacing:-.015em}
+em.s{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.01em}
+p{margin:0}
+.eyebrow{font-size:.74rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:60ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- buttons ---------- */
+.btn{--h:52px;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 .82rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .5s var(--ease),background .3s,color .3s}
+.btn span{position:relative;z-index:1}
+.btn::after{content:"";position:absolute;inset:0;background:var(--accent);border-radius:inherit;transform:scale(0);transition:transform .6s var(--ease)}
+.btn:hover::after{transform:scale(1.05)}
+.btn:hover{color:var(--accent-ink);border-color:var(--accent)}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:var(--accent-ink)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.nav.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{font-family:var(--display);font-weight:500;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);position:relative;display:inline-block}
+.logo i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--glow);animation:pulse 8s ease-in-out infinite}
+.links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-size:.92rem;color:var(--muted);position:relative;transition:color .3s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.links a:hover{color:var(--ink)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{--h:42px;padding:0 20px;font-size:.72rem}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);width:42px;height:42px;cursor:pointer}
+@media (max-width:900px){
+  .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);padding:8px max(20px,env(safe-area-inset-left,0px)) 24px;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.35s var(--ease)}
+  .links.open{transform:none;opacity:1;pointer-events:auto}
+  .links a{display:block;padding:14px 0;font-size:1.1rem;border-bottom:1px solid var(--line)}
+  .menu-btn{display:inline-grid;place-items:center}
+  .nav .btn{display:none}
+}
+
+/* ---------- image placeholders ---------- */
+.ph{position:relative;overflow:hidden;border-radius:var(--radius);background:linear-gradient(135deg,var(--ph-a),var(--ph-b));max-width:100%}
+.ph>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph:hover>img{transform:scale(1.04)}
+.ph .empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:20px;color:var(--muted);cursor:pointer;border:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent);border-radius:inherit;transition:background .3s,color .3s}
+.ph .empty:hover,.ph.drag .empty{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--ink)}
+.ph .empty svg{width:30px;height:30px;opacity:.75}
+.ph .empty b{font-weight:500;font-size:.92rem;color:var(--ink);max-width:28ch;line-height:1.35}
+.ph .empty small{font-size:.72rem;letter-spacing:.06em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.85}
+.ph .empty u{font-size:.74rem;text-decoration:none;letter-spacing:.12em;text-transform:uppercase}
+.ph input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(64px,8vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,88px);align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem);margin-block:22px 26px}
+.hero h1 em.s{color:var(--accent)}
+.hero .lead{margin-bottom:36px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-meta{display:flex;gap:34px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-meta div{min-width:0}
+.hero-meta strong{display:block;font-family:var(--display);font-weight:300;font-size:2.2rem;letter-spacing:-.03em;line-height:1}
+.hero-meta span{font-size:.82rem;color:var(--muted)}
+.hero-art{position:relative}
+.hero-art .ph{aspect-ratio:4/5;border-radius:999px 999px var(--radius) var(--radius)}
+.breath{position:absolute;left:-28px;bottom:42px;width:168px;height:168px;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer;color:var(--ink)}
+.breath .ring{position:absolute;inset:0;border-radius:50%;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+.breath .orb{position:absolute;inset:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--glow) 70%,white),var(--glow) 60%,color-mix(in srgb,var(--glow) 70%,var(--accent)));animation:breathe 8s ease-in-out infinite;box-shadow:0 0 40px color-mix(in srgb,var(--glow) 55%,transparent)}
+.breath .txt{position:relative;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#2a2418;transition:opacity .6s}
+.breath .hint{position:absolute;bottom:-26px;font-size:.7rem;color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+.breath.paused .orb{animation-play-state:paused}
+@keyframes breathe{0%,100%{transform:scale(.62)}50%{transform:scale(1.18)}}
+@keyframes pulse{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{order:-1;max-width:460px;width:100%;margin-inline:auto}
+  .breath{left:auto;right:-6px;bottom:24px;width:132px;height:132px}
+  .breath .orb{inset:34px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding-block:22px;background:var(--surface)}
+.marquee .track{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite}
+.marquee span{font-family:var(--display);font-weight:300;font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--glow)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- events ---------- */
+.ev-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:56px}
+.ev-head h2{margin-top:18px}
+.ev-head .lead p+p{margin-top:12px}
+@media (max-width:860px){.ev-head{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--surface);width:max-content;max-width:100%;overflow-x:auto;position:relative;margin-bottom:34px}
+.tab{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:500 .9rem/1 var(--body);padding:14px 22px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .35s}
+.tab[aria-selected="true"]{color:var(--accent-ink)}
+.tab-ind{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;background:var(--accent);transition:transform .55s var(--ease),width .55s var(--ease)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.panel[hidden]{display:none!important}
+.panel.in .p-body>*{animation:rise .7s var(--ease) both}
+.panel.in .p-body>*:nth-child(2){animation-delay:.05s}.panel.in .p-body>*:nth-child(3){animation-delay:.1s}.panel.in .p-body>*:nth-child(4){animation-delay:.15s}.panel.in .p-body>*:nth-child(5){animation-delay:.2s}
+.panel.in .ph{animation:fadezoom .9s var(--ease) both}
+@keyframes rise{from{transform:translateY(16px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes fadezoom{from{transform:scale(.97);opacity:.3}to{transform:none;opacity:1}}
+.panel .ph{aspect-ratio:5/4}
+.p-body{display:grid;gap:18px;min-width:0}
+.p-body .country{font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.p-body h3{font-size:clamp(1.9rem,3.6vw,2.8rem);letter-spacing:-.025em}
+.p-body .fmt{font-weight:600;font-size:.95rem}
+.p-body .intro{color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.ticks li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease),color .3s}
+.ticks li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--accent);transform:translateY(-2px);transition:background .3s}
+.ticks li:hover{padding-left:8px}
+.ticks li:hover::before{background:var(--accent)}
+@media (max-width:860px){.panel{grid-template-columns:1fr}}
+
+.more-than{margin-top:clamp(72px,9vw,120px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.more-than .ph{aspect-ratio:4/5}
+.more-than h3{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.025em;margin-bottom:20px}
+.mantra{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.mantra span{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;transition:background .35s,color .35s,border-color .35s;cursor:default}
+.mantra span:hover{background:var(--glow);border-color:var(--glow);color:#2a2418}
+.soon{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--accent)}
+@media (max-width:860px){.more-than{grid-template-columns:1fr}.more-than .ph{aspect-ratio:4/3}}
+
+/* ---------- online band ---------- */
+.online{background:var(--accent);color:var(--accent-ink);padding-block:clamp(56px,8vw,96px);position:relative;overflow:hidden}
+.online .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;position:relative}
+.online h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.online p{opacity:.85;margin-top:10px;font-size:1.1rem}
+.online .pill{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent-ink) 40%,transparent);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.online .pill i{width:9px;height:9px;border-radius:50%;background:var(--glow);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.online::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-200px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent-ink) 18%,transparent);box-shadow:0 0 0 70px color-mix(in srgb,var(--accent-ink) 4%,transparent),0 0 0 140px color-mix(in srgb,var(--accent-ink) 3%,transparent)}
+
+/* ---------- practices ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:52px}
+.sec-head h2{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,28px)}
+@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:calc(var(--radius) + 6px);padding:10px;display:flex;flex-direction:column;min-width:0;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(20,40,30,.45)}
+.card .ph{aspect-ratio:4/3.4}
+.card .c-body{padding:22px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:1.65rem}
+.card .sub{font-weight:600;font-size:.95rem}
+.card .txt{color:var(--muted);font-size:.98rem}
+.card .txt p+p{margin-top:10px}
+.card .txt strong{color:var(--ink);font-weight:600}
+.card h4{font-family:var(--display);font-weight:400;font-size:1.2rem;letter-spacing:-.01em;margin:6px 0 0;color:var(--ink)}
+.expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.expand>div{overflow:hidden}
+.expand.open{grid-template-rows:1fr}
+.more{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:8px 0;color:var(--ink);font:500 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.more .pm{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative;transition:background .3s,border-color .3s}
+.more .pm::before,.more .pm::after{content:"";position:absolute;width:10px;height:1.5px;background:currentColor;transition:transform .4s var(--ease)}
+.more .pm::after{transform:rotate(90deg)}
+.more[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.more:hover .pm{background:var(--glow);border-color:var(--glow);color:#2a2418}
+.todo{display:block;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--glow) 80%,transparent);background:color-mix(in srgb,var(--glow) 12%,transparent);color:var(--ink);font-size:.86rem}
+
+/* ---------- about ---------- */
+.about{background:var(--surface)}
+.about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,88px);align-items:center}
+.about .ph{aspect-ratio:1/1;border-radius:var(--radius) var(--radius) 999px 999px}
+.about h2{margin-block:18px 26px}
+.about .big{font-family:var(--display);font-weight:300;font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.4;letter-spacing:-.01em}
+.about .big strong{font-weight:500;color:var(--accent)}
+.about .txt{color:var(--muted);margin-top:20px;max-width:58ch}
+.years{display:flex;align-items:baseline;gap:14px;margin-top:30px}
+.years b{font-family:var(--display);font-weight:300;font-size:clamp(4rem,9vw,6.5rem);line-height:.9;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
+.years span{color:var(--muted);font-size:.95rem;max-width:18ch;line-height:1.35}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.about .ph{max-width:440px;width:100%}}
+
+/* ---------- gallery ---------- */
+.gallery{overflow:hidden}
+.g-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;padding-left:max(20px,calc((100vw - var(--wrap))/2 + 20px));padding-right:20px;scrollbar-width:thin;cursor:grab}
+.g-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.g-item{flex:none;width:clamp(240px,30vw,380px);scroll-snap-align:start}
+.g-item:nth-child(even){margin-top:56px}
+.g-item .ph{aspect-ratio:3/4}
+.g-item figcaption{font-size:.82rem;color:var(--muted);margin-top:10px}
+.g-ctrl{display:flex;gap:10px}
+.round{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s}
+.round:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,#0c110e 88%,transparent);backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lightbox img{max-height:84vh;max-width:min(92vw,1100px);border-radius:16px;animation:fadezoom .5s var(--ease)}
+.lightbox button{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:calc(18px + env(safe-area-inset-right,0px));border-color:#ffffff40;color:#fff}
+
+/* ---------- contact ---------- */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.contact h2{margin-block:18px 20px}
+.c-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.wa{background:#1f3a2e;border-color:#1f3a2e;color:#fff}
+.info{display:grid;gap:0;border-top:1px solid var(--line);align-content:start}
+.row{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row dt{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.row dd{margin:0;font-size:1.05rem;min-width:0}
+.copy{margin-left:10px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;font:500 .7rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;cursor:pointer;transition:.3s}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+.map{margin-top:28px;border-radius:var(--radius);aspect-ratio:16/8;position:relative;overflow:hidden;background:
+  radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--glow) 30%,transparent) 0 6%,transparent 7%),
+  repeating-linear-gradient(0deg,transparent 0 38px,var(--line) 38px 39px),
+  repeating-linear-gradient(90deg,transparent 0 38px,var(--line) 38px 39px),var(--surface);display:grid;place-items:center;text-decoration:none}
+.map .pin{width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 22%,transparent);animation:ping 2.6s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 26px transparent}}
+.map span{position:absolute;bottom:14px;left:16px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.form{display:grid;gap:14px;margin-top:28px}
+.form[hidden]{display:none!important}
+.form label{display:grid;gap:6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.form input,.form textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-transform:none;letter-spacing:0}
+.form textarea{min-height:120px;resize:vertical}
+.form .note{font-size:.88rem;color:var(--accent)}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding-block:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:26px}
+footer a{text-decoration:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+footer a:hover{color:var(--ink)}
+footer small{color:var(--muted);font-size:.85rem}
+
+/* ---------- privacy policy page ---------- */
+.pp-banner{background:var(--accent);color:var(--accent-ink)}
+.pp-banner .wrap{padding-block:clamp(44px,7vw,80px)}
+.pp-banner p{font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,4.2vw,3rem);letter-spacing:-.025em;line-height:1.15;max-width:22ch;text-wrap:balance}
+.h-count{align-self:center;font-variant-numeric:tabular-nums;font-size:.85rem;letter-spacing:.12em;color:var(--muted);margin-right:6px}
+.h-stage{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.h-stage>.ph{position:absolute;inset:0;border-radius:inherit;opacity:0;transform:scale(1.03);transition:opacity .8s var(--ease),transform 1.2s var(--ease);pointer-events:none}
+.h-stage>.ph.on{opacity:1;transform:none;pointer-events:auto}
+.h-thumbs{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:thin}
+.h-thumb{flex:none;width:78px;aspect-ratio:1;border-radius:14px;border:1.5px solid transparent;background:linear-gradient(135deg,var(--ph-a),var(--ph-b)) center/cover no-repeat;color:var(--muted);font:500 .8rem/1 var(--body);font-variant-numeric:tabular-nums;cursor:pointer;opacity:.6;transition:opacity .3s,border-color .3s,transform .4s var(--ease)}
+.h-thumb:hover{opacity:1;transform:translateY(-3px)}
+.h-thumb[aria-selected="true"]{opacity:1;border-color:var(--accent)}
+.h-thumb.has-img{color:transparent}
+.policy{padding-top:0}
+.pp-soon{display:flex;align-items:center;gap:18px;margin-block:30px 34px;padding:26px 28px;border-radius:var(--radius);background:var(--surface);max-width:640px}
+.pp-soon p{font-size:1.15rem}
+.breath-dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--glow);animation:pulse 8s ease-in-out infinite}
+
+/* ---------- reveal (visible at rest; only a gentle rise) ---------- */
+.rv{transition:transform 1s var(--ease),opacity 1s var(--ease)}
+.rv.wait{transform:translateY(28px);opacity:.35}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv.wait{transform:none;opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+  IMAGES: every photo slot is a <div class="ph" data-src="…">.
+  Put your high-quality photos in an "images" folder next to
+  this file using the file names shown in each slot (or edit
+  the data-src paths). Until a file exists, a labelled
+  placeholder shows; click it to preview a photo locally.
+========================================================== -->
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Yoga4U home"><i></i>Yoga4U</a>
+    <ul class="links" id="links">
+      <li><a href="#retreats">Retreats 2027</a></li>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#contact"><span>Join a class</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h16M3 14h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<div id="view-home">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Ewelina Szyrwiel · Yoga teacher, London</div>
+      <h1>Transform your life with breath and yoga. <em class="s">Trust your energy.</em></h1>
+      <p class="lead">Classes, pranayama and immersive retreats that help you slow down, breathe deeply and move freely.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact"><span>Join our classes today</span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#retreats"><span>2027 retreats</span></a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>27+</strong><span>years of practice</span></div>
+        <div><strong>3</strong><span>countries in 2027</span></div>
+        <div><strong>+44 7956 898745</strong><span>Contact Ewelina</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="ph" data-src="images/hero.jpg" data-label="Hero photo: meditating on the bridge, mountains behind"></div>
+      <button class="breath" id="breath" aria-label="Breathing guide. Tap to pause or resume.">
+        <span class="ring"></span><span class="orb"></span>
+        <span class="txt" id="breathTxt">Breathe in</span>
+        <span class="hint">Tap to pause</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Yoga, Breath, Movement, Culture, Discovery">
+  <div class="track" aria-hidden="true">
+    <span>Yoga</span><span>Breath</span><span>Movement</span><span>Culture</span><span>Discovery</span>
+    <span>Yoga</span><span>Breath</span><span>Movement</span><span>Culture</span><span>Discovery</span>
+  </div>
+</div>
+
+<!-- UPCOMING EVENTS 2027 -->
+<section id="retreats">
+  <div class="wrap">
+    <div class="ev-head rv">
+      <div>
+        <div class="eyebrow">Upcoming Events 2027</div>
+        <h2>Catch the connection <em class="s">with nature</em></h2>
+      </div>
+      <div class="lead">
+        <p>Reconnect with yourself through yoga and the natural world.</p>
+        <p>In 2027, join me for a collection of immersive yoga retreats and workshops in Spain, Poland and the UK. Each experience combines yoga, pranayama and breathwork with outdoor adventures, holistic relaxation, local traditions, exploring food and cultural discovery.</p>
+        <p>The intention is simple: slow down, breathe deeply, move freely and experience the beauty of each destination.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Retreat destinations">
+      <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="t-pl" aria-controls="p-pl" aria-selected="true">Poland</button>
+      <button class="tab" role="tab" id="t-es" aria-controls="p-es" aria-selected="false" tabindex="-1">Spain</button>
+      <button class="tab" role="tab" id="t-uk" aria-controls="p-uk" aria-selected="false" tabindex="-1">United Kingdom</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-pl" aria-labelledby="t-pl">
+      <div class="p-body">
+        <div class="country">Poland</div>
+        <h3>Yoga, Nature &amp; Tradition</h3>
+        <p class="fmt">Four-day workshops and one-week retreats</p>
+        <p class="intro">Discover the beauty of Poland through:</p>
+        <ul class="ticks">
+          <li>Yoga, pranayama and breathwork.</li>
+          <li>Cycling, hiking and swimming.</li>
+          <li>Spa and relaxation experiences.</li>
+          <li>Traditional Polish food and honey tasting.</li>
+          <li>Candle-making and creative workshops.</li>
+          <li>Discovering local history, culture and landscapes.</li>
+          <li>Photography sessions capturing special moments.</li>
+        </ul>
+      </div>
+      <div class="ph" data-src="images/retreat-poland.jpg" data-label="Poland retreat photo"></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-es" aria-labelledby="t-es" hidden>
+      <div class="p-body">
+        <div class="country">Spain · Málaga, Ronda</div>
+        <h3>Yoga in Málaga &amp; Ronda</h3>
+        <p class="fmt">Immersive yoga and nature experiences</p>
+        <p class="intro">Enjoy the Spanish landscape and Mediterranean lifestyle through:</p>
+        <ul class="ticks">
+          <li>Yoga and conscious breathing.</li>
+          <li>Hiking and cycling adventures.</li>
+          <li>Swimming and relaxation.</li>
+          <li>Spanish food and local culinary experiences.</li>
+          <li>Exploring beautiful landscapes, history and traditions.</li>
+          <li>Time to reconnect with yourself and nature.</li>
+        </ul>
+      </div>
+      <div class="ph" data-src="images/retreat-spain.jpg" data-label="Spain retreat photo (Málaga or Ronda)"></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-uk" aria-labelledby="t-uk" hidden>
+      <div class="p-body">
+        <div class="country">United Kingdom</div>
+        <h3>Yoga &amp; Hiking</h3>
+        <p class="fmt">Lake District | Hastings</p>
+        <p class="intro">Explore the connection between yoga and the natural environment through:</p>
+        <ul class="ticks">
+          <li>Yoga, pranayama and breathwork.</li>
+          <li>Coastal and countryside walks.</li>
+          <li>Hiking and outdoor adventures.</li>
+          <li>Mindful movement and relaxation.</li>
+          <li>Connecting with local landscapes and nature.</li>
+        </ul>
+      </div>
+      <div class="ph" data-src="images/retreat-uk.jpg" data-label="UK retreat photo (Lake District or Hastings)"></div>
+    </div>
+
+    <div class="more-than rv">
+      <div class="ph" data-src="images/beach-meditation.jpg" data-label="Meditation on the beach deck"></div>
+      <div>
+        <div class="eyebrow">More than a yoga retreat</div>
+        <h3 style="margin-top:18px">An invitation to step away</h3>
+        <p class="lead">These experiences are an invitation to step away from everyday routines, discover new places, meet like-minded people and enjoy the simple pleasures of life.</p>
+        <div class="mantra" aria-label="Breathe. Move. Explore. Connect.">
+          <span>Breathe.</span><span>Move.</span><span>Explore.</span><span>Connect.</span>
+        </div>
+        <p class="soon">2027 dates, locations and booking details coming soon.</p>
+        <p style="margin-top:10px;color:var(--muted)">Join me and discover your connection with nature. I can't wait to see you there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN A CLASS ONLINE -->
+<div class="online">
+  <div class="wrap rv">
+    <div>
+      <h2>Join a class online</h2>
+      <p>New services are coming soon!</p>
+    </div>
+    <span class="pill"><i></i>Coming soon</span>
+  </div>
+</div>
+
+<!-- DISCOVER YOUR INNER PEACE -->
+<section id="classes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">Classes</div>
+        <h2>Discover your <em class="s">inner peace</em></h2>
+      </div>
+    </div>
+    <div class="grid">
+      <!-- Pranayama -->
+      <article class="card rv">
+        <div class="ph" data-src="images/pranayama.jpg" data-label="Pranayama Yoga: arms raised among the flowers"></div>
+        <div class="c-body">
+          <span class="tag">Pranayama Yoga</span>
+          <h3>Pranayama: the intelligence of the breath</h3>
+          <p class="sub">Pause. Breathe. Reconnect.</p>
+          <div class="txt">
+            <p>What if the breath could change the way you experience your body, mind and life?</p>
+            <p>My journey began in Poland in 1999, when I discovered yoga through conscious breathing. At a time when I was struggling with sleep, pranayama opened a new path for me.</p>
+            <div class="expand" id="x1"><div>
+              <p>It sparked a fascination…</p>
+              <span class="todo">Paste the rest of the Pranayama text here. Only the opening was visible in the recording.</span>
+            </div></div>
+          </div>
+          <button class="more" aria-expanded="false" aria-controls="x1"><span class="pm"></span><span class="lbl">Show more</span></button>
+        </div>
+      </article>
+
+      <!-- Chair yoga -->
+      <article class="card rv">
+        <div class="ph" data-src="images/chair-yoga.jpg" data-label="Chair Yoga class"></div>
+        <div class="c-body">
+          <span class="tag">Chair Yoga</span>
+          <h3>Hip replacement recovery</h3>
+          <p class="sub">When the body asks us to move differently</p>
+          <div class="txt">
+            <p>There are moments when the body asks us to reconsider the way we move. I have to admit I am deeply aware of this fact.</p>
+            <p>On <strong>11 September 2025, I underwent a total right hip replacement</strong>. Until then, movement had been an integral part of my life: hiking, running, rock climbing and practising yoga…</p>
+            <div class="expand" id="x2"><div>
+              <span class="todo">Paste the rest of the Chair Yoga text here. Only the opening was visible in the recording.</span>
+            </div></div>
+          </div>
+          <button class="more" aria-expanded="false" aria-controls="x2"><span class="pm"></span><span class="lbl">Show more</span></button>
+        </div>
+      </article>
+
+      <!-- Vinyasa -->
+      <article class="card rv">
+        <div class="ph" data-src="images/vinyasa.jpg" data-label="Yoga: Vinyasa, balance pose on the mountain"></div>
+        <div class="c-body">
+          <span class="tag">Yoga: Vinyasa</span>
+          <h3>Vinyasa</h3>
+          <div class="txt">
+            <p>My Vinyasa classes bring together different styles of flow, from slow and mindful movement to creative, energising sequences. Every class offers something different, allowing you to explore, develop and discover new possibilities in your practice.</p>
+            <h4>A practice for every body</h4>
+            <p>Whether you are new to yoga or have years of experience, yo…</p>
+            <div class="expand" id="x3"><div>
+              <span class="todo">Paste the rest of "A Practice for Every Body" here. Only the opening was visible in the recording.</span>
+            </div></div>
+          </div>
+          <button class="more" aria-expanded="false" aria-controls="x3"><span class="pm"></span><span class="lbl">Show more</span></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="ph rv" data-src="images/about-me.jpg" data-label="About Me: side stretch on the viewing deck"></div>
+    <div class="rv">
+      <div class="eyebrow">About me</div>
+      <h2>Ewelina <em class="s">Szyrwiel</em></h2>
+      <p class="big">I am a professional, <strong>experienced yoga teacher based in London</strong> with more than 27 years of dedicated practice, study and exploration.</p>
+      <div class="txt">
+        <p>My approach to yoga has been shaped not only by personal practice, but by the privilege of learning from a wide range of teachers and traditions. Over the years, I have participated in a large variety of works…</p>
+        <div class="expand" id="x4"><div>
+          <span class="todo">Paste the rest of the About Me text here. Only the opening was visible in the recording.</span>
+        </div></div>
+        <button class="more" aria-expanded="false" aria-controls="x4" style="margin-top:14px"><span class="pm"></span><span class="lbl">Show more</span></button>
+      </div>
+      <div class="years"><b data-count="27">27</b><span>years of practice, study and exploration</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap sec-head rv">
+    <div>
+      <div class="eyebrow">Gallery</div>
+      <h2>Explore our <em class="s">yoga journey</em></h2>
+    </div>
+    <div class="g-ctrl">
+      <button class="round" id="gPrev" aria-label="Previous photos">←</button>
+      <button class="round" id="gNext" aria-label="Next photos">→</button>
+    </div>
+  </div>
+  <div class="g-track" id="gTrack">
+    <figure class="g-item" style="margin-inline:0"><div class="ph" data-src="images/gallery-1.jpg" data-label="Gallery 1: stretch beneath the tree"></div><figcaption>Grounding under the trees</figcaption></figure>
+    <figure class="g-item" style="margin-inline:0"><div class="ph" data-src="images/gallery-2.jpg" data-label="Gallery 2: downward dog in the meadow"></div><figcaption>Meadow flow</figcaption></figure>
+    <figure class="g-item" style="margin-inline:0"><div class="ph" data-src="images/gallery-3.jpg" data-label="Gallery 3: practice on the mat outdoors"></div><figcaption>Open-air practice</figcaption></figure>
+    <figure class="g-item" style="margin-inline:0"><div class="ph" data-src="images/gallery-4.jpg" data-label="Gallery 4"></div><figcaption>On the road</figcaption></figure>
+    <figure class="g-item" style="margin-inline:0"><div class="ph" data-src="images/gallery-5.jpg" data-label="Gallery 5: sunset silhouette"></div><figcaption>Sunset stillness</figcaption></figure>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Contact us</div>
+      <h2>Better yet, <em class="s">see us in person!</em></h2>
+      <p class="lead">We love our customers, so feel free to visit during normal business hours.</p>
+      <div class="c-actions">
+        <a class="btn wa" href="https://wa.me/447956898745" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+          <span>Message us on WhatsApp</span></a>
+        <button class="btn ghost" id="lineBtn" aria-expanded="false" aria-controls="lineForm"><span>Drop us a line!</span></button>
+      </div>
+      <!-- Connect this form to your form service (e.g. Formspree or Netlify Forms) before going live -->
+      <form class="form" id="lineForm" hidden>
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+        <button class="btn" type="submit" style="justify-self:start"><span>Send message</span></button>
+        <p class="note" id="formNote" hidden>This form isn't connected yet, so nothing was sent. Please message on WhatsApp or call +44 7956 898745.</p>
+      </form>
+    </div>
+    <div class="rv">
+      <dl class="info">
+        <div class="row"><dt>Studio</dt><dd>Yoga4U.uk</dd></div>
+        <div class="row"><dt>Address</dt><dd>7 World's End Place, London SW10 0DR</dd></div>
+        <div class="row"><dt>Phone</dt><dd><a href="tel:+447956898745" style="text-decoration:none">+44 7956 898745</a><button class="copy" data-copy="+447956898745">Copy</button></dd></div>
+        <div class="row"><dt>Hours</dt><dd>Open today <span style="color:var(--accent)">07:00 – 20:00</span></dd></div>
+      </dl>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=7+World%27s+End+Place+London+SW10+0DR" target="_blank" rel="noopener" aria-label="Open the address in Google Maps">
+        <i class="pin"></i><span>Open in Google Maps ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+</div><!-- /view-home -->
+
+<!-- =================== PRIVACY POLICY PAGE (#privacy-policy) =================== -->
+<div id="view-privacy-policy" hidden>
+  <div class="pp-banner">
+    <div class="wrap"><p>Transform your life with breath and yoga. <em class="s">Trust your energy!</em></p></div>
+  </div>
+
+  <section class="holiday" aria-labelledby="hol-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Gallery</div>
+          <h2 id="hol-title">Yoga <em class="s">holiday</em></h2>
+        </div>
+        <div class="g-ctrl">
+          <span class="h-count" id="hCount">01 / 15</span>
+          <button class="round" id="hPrev" aria-label="Previous photo">←</button>
+          <button class="round" id="hNext" aria-label="Next photo">→</button>
+        </div>
+      </div>
+      <div class="h-stage" id="hStage">
+        <div class="ph" data-src="images/holiday-01.jpg" data-label="Old town street with a scooter"></div>
+        <div class="ph" data-src="images/holiday-02.jpg" data-label="Flamenco dancer in red"></div>
+        <div class="ph" data-src="images/holiday-03.jpg" data-label="Wheat field under blue sky"></div>
+        <div class="ph" data-src="images/holiday-04.jpg" data-label="Wine barrels"></div>
+        <div class="ph" data-src="images/holiday-05.jpg" data-label="Ganesh statue with marigolds"></div>
+        <div class="ph" data-src="images/holiday-06.jpg" data-label="Tropical island from above"></div>
+        <div class="ph" data-src="images/holiday-07.jpg" data-label="Tai chi in the park"></div>
+        <div class="ph" data-src="images/holiday-08.jpg" data-label="Horse rider in an open field"></div>
+        <div class="ph" data-src="images/holiday-09.jpg" data-label="Hiker in misty mountains"></div>
+        <div class="ph" data-src="images/holiday-10.jpg" data-label="Kayaking on the river"></div>
+        <div class="ph" data-src="images/holiday-11.jpg" data-label="Hot stone massage"></div>
+        <div class="ph" data-src="images/holiday-12.jpg" data-label="Stacked stones by the water"></div>
+        <div class="ph" data-src="images/holiday-13.jpg" data-label="Tea table with a view"></div>
+        <div class="ph" data-src="images/holiday-14.jpg" data-label="Standing yoga pose by the lake"></div>
+        <div class="ph" data-src="images/holiday-15.jpg" data-label="Meditation on the deck"></div>
+      </div>
+      <div class="h-thumbs" id="hThumbs" role="tablist" aria-label="Choose a photo"></div>
+    </div>
+  </section>
+
+  <section class="policy" aria-labelledby="pp-title">
+    <div class="wrap">
+      <div class="eyebrow">Legal</div>
+      <h2 id="pp-title" style="margin-top:18px">Privacy <em class="s">Policy</em></h2>
+      <div class="pp-soon">
+        <span class="breath-dot" aria-hidden="true"></span>
+        <p>Privacy Policy coming soon</p>
+      </div>
+      <a class="btn ghost" href="#top"><span>← Back to home</span></a>
+    </div>
+  </section>
+</div><!-- /view-privacy-policy -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo" style="font-size:1.05rem;letter-spacing:-.02em;text-transform:none;color:var(--ink)"><i></i>Yoga4U</a>
+    <nav><a href="#top">Home</a><a href="#privacy-policy">Privacy Policy</a></nav>
+    <small>© <span id="yr">2026</span> Yoga4U · Ewelina Szyrwiel</small>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="round" id="lbClose" aria-label="Close photo">✕</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- image slots ---------- */
+  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
+  $$('.ph').forEach((ph, i) => {
+    const src = ph.dataset.src, label = ph.dataset.label || 'Image';
+    const showEmpty = () => {
+      if (ph.querySelector('.empty')) return;
+      const id = 'up' + i;
+      ph.insertAdjacentHTML('beforeend',
+        `<label class="empty" for="${id}">${icon}<b>${label}</b><small>${src || ''}</small><u>Click or drop to preview</u></label>
+         <input type="file" accept="image/*" id="${id}">`);
+      ph.querySelector('input').addEventListener('change', e => e.target.files[0] && setImg(URL.createObjectURL(e.target.files[0])));
+    };
+    const setImg = url => {
+      ph.querySelector('.empty')?.remove(); ph.querySelector('input')?.remove();
+      let img = ph.querySelector('img');
+      if (!img) { img = document.createElement('img'); ph.prepend(img); }
+      img.alt = label; img.src = url;
+      ph.dispatchEvent(new CustomEvent('ph:loaded', { detail: url }));
+    };
+    ph.addEventListener('dragover', e => { e.preventDefault(); ph.classList.add('drag'); });
+    ph.addEventListener('dragleave', () => ph.classList.remove('drag'));
+    ph.addEventListener('drop', e => {
+      e.preventDefault(); ph.classList.remove('drag');
+      const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) setImg(URL.createObjectURL(f));
+    });
+    showEmpty();
+    if (src) { const t = new Image(); t.onload = () => setImg(src); t.src = src; }
+  });
+
+  /* ---------- nav ---------- */
+  const nav = $('.nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const mb = $('#menuBtn'), links = $('#links');
+  mb.addEventListener('click', () => { const o = links.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  $$('#links a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
+
+  /* ---------- breathing guide (4s in / 4s out) ---------- */
+  const br = $('#breath'), bt = $('#breathTxt');
+  let inhale = true, paused = false, timer;
+  const tick = () => { inhale = !inhale; bt.style.opacity = 0; setTimeout(() => { bt.textContent = inhale ? 'Breathe in' : 'Breathe out'; bt.style.opacity = 1; }, 300); };
+  const start = () => { timer = setInterval(tick, 4000); };
+  if (!reduce) start(); else bt.textContent = 'Breathe';
+  br.addEventListener('click', () => {
+    paused = !paused; br.classList.toggle('paused', paused);
+    br.querySelector('.hint').textContent = paused ? 'Tap to resume' : 'Tap to pause';
+    if (paused) { clearInterval(timer); bt.textContent = 'Pause'; }
+    else { bt.textContent = inhale ? 'Breathe in' : 'Breathe out'; if (!reduce) start(); }
+  });
+
+  /* ---------- destination tabs ---------- */
+  const tabs = $$('.tab'), ind = $('#tabInd');
+  const moveInd = t => { ind.style.width = t.offsetWidth + 'px'; ind.style.transform = `translateX(${t.offsetLeft}px)`; };
+  const select = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !on; p.classList.toggle('in', on); });
+    moveInd(t);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); }
+    });
+  });
+  requestAnimationFrame(() => moveInd(tabs[0]));
+  addEventListener('resize', () => moveInd($('.tab[aria-selected="true"]')));
+  document.fonts?.ready.then(() => moveInd($('.tab[aria-selected="true"]')));
+
+  /* ---------- show more ---------- */
+  $$('.more').forEach(b => b.addEventListener('click', () => {
+    const x = document.getElementById(b.getAttribute('aria-controls'));
+    const o = x.classList.toggle('open'); b.setAttribute('aria-expanded', o);
+    b.querySelector('.lbl').textContent = o ? 'Show less' : 'Show more';
+  }));
+
+  /* ---------- gallery: arrows, drag, lightbox ---------- */
+  const tr = $('#gTrack');
+  const step = () => tr.querySelector('.g-item').offsetWidth + 18;
+  $('#gNext').onclick = () => tr.scrollBy({ left: step(), behavior: 'smooth' });
+  $('#gPrev').onclick = () => tr.scrollBy({ left: -step(), behavior: 'smooth' });
+  let down = false, sx = 0, sl = 0, moved = false;
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('.empty')) return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; tr.classList.add('dragging'); } tr.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { down = false; tr.classList.remove('dragging'); });
+  const lb = $('#lb'), lbImg = $('#lbImg');
+  tr.addEventListener('click', e => {
+    const img = e.target.closest('.ph')?.querySelector('img');
+    if (!img || moved) return;
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; $('#lbClose').focus();
+  });
+  const closeLb = () => { lb.hidden = true; };
+  $('#lbClose').onclick = closeLb;
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  /* ---------- contact ---------- */
+  const lineBtn = $('#lineBtn'), form = $('#lineForm');
+  lineBtn.addEventListener('click', () => { form.hidden = !form.hidden; lineBtn.setAttribute('aria-expanded', !form.hidden); if (!form.hidden) $('#f-name').focus(); });
+  form.addEventListener('submit', e => { e.preventDefault(); $('#formNote').hidden = false; });
+  $$('.copy').forEach(b => b.addEventListener('click', () => {
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); };
+    navigator.clipboard?.writeText(b.dataset.copy).then(done).catch(() => {
+      const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    });
+  }));
+
+  /* ---------- yoga holiday carousel ---------- */
+  const slides = $$('#hStage > .ph'), thumbs = $('#hThumbs'), hCount = $('#hCount');
+  let cur = 0;
+  const pad = n => String(n).padStart(2, '0');
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'h-thumb'; b.type = 'button'; b.setAttribute('role', 'tab');
+    b.textContent = pad(i + 1); b.setAttribute('aria-label', s.dataset.label);
+    b.addEventListener('click', () => go(i));
+    thumbs.appendChild(b);
+    s.addEventListener('ph:loaded', e => { b.style.backgroundImage = `url("${e.detail}")`; b.classList.add('has-img'); });
+    if (s.querySelector('img')) { b.style.backgroundImage = `url("${s.querySelector('img').src}")`; b.classList.add('has-img'); }
+  });
+  const go = i => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    [...thumbs.children].forEach((t, k) => { t.setAttribute('aria-selected', k === cur); t.tabIndex = k === cur ? 0 : -1; });
+    hCount.textContent = `${pad(cur + 1)} / ${slides.length}`;
+    const t = thumbs.children[cur]; thumbs.scrollTo({ left: t.offsetLeft - thumbs.clientWidth / 2 + t.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  $('#hPrev').onclick = () => go(cur - 1);
+  $('#hNext').onclick = () => go(cur + 1);
+  $('#hStage').addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  let tx = null;
+  $('#hStage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  $('#hStage').addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); tx = null; });
+  go(0);
+
+  /* ---------- page routing: home vs privacy policy ---------- */
+  const home = $('#view-home'), privacy = $('#view-privacy-policy');
+  const route = () => {
+    const h = location.hash.slice(1);
+    const isPP = h === 'privacy-policy';
+    const was = !privacy.hidden;
+    home.hidden = isPP; privacy.hidden = !isPP;
+    if (isPP) { scrollTo(0, 0); return; }
+    if (was || h) {
+      const el = h && h !== 'top' ? document.getElementById(h) : null;
+      requestAnimationFrame(() => el ? el.scrollIntoView() : scrollTo(0, 0));
+      requestAnimationFrame(() => moveInd($('.tab[aria-selected="true"]')));
+    }
+  };
+  addEventListener('hashchange', route); route();
+
+  /* ---------- gentle reveal (content is visible at rest) ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const els = $$('.rv').filter(el => el.getBoundingClientRect().top > innerHeight);
+    els.forEach(el => el.classList.add('wait'));
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.remove('wait'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
