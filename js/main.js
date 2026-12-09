@@ -101,7 +101,7 @@
       e.preventDefault();
       const say = msg => { note.textContent = msg; note.hidden = false; };
       if (form.action.includes('YOUR_FORM_ID')) {
-        say('Online messages are being set up. For now, please WhatsApp or call +44 7956 898745. Thank you!');
+        say('Online messages are being set up. For now, please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745. Thank you!');
         return;
       }
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
@@ -110,7 +110,7 @@
         if (!r.ok) throw new Error();
         form.reset(); say('Thank you! Your message has been sent. Ewelina will be in touch soon.');
       } catch {
-        say('Sorry, something went wrong. Please try WhatsApp or call +44 7956 898745.');
+        say('Sorry, something went wrong. Please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745.');
       } finally { btn.disabled = false; }
     });
   }
