@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health &amp; wellbeing form · Yoga4U</title>
+<meta name="description" content="Confidential health and wellbeing form for Yoga4U students. Please complete it before your first class, private session, workshop or retreat.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="nav scrolled">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Yoga4U home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="16" cy="11" r="4.5" fill="#E2AE62" stroke="none"/><path d="M4 24c4-5 8-7 12-7s8 2 12 7"/><path d="M8 27h16"/></svg>
+      <span>Yoga<b>4U</b></span>
+    </a>
+    <a class="btn ghost" href="index.html">← Back to home</a>
+  </div>
+</header>
+
+<main class="legal health">
+  <div class="wrap">
+    <div class="eyebrow">Confidential</div>
+    <h1>Health &amp; wellbeing <em>form</em></h1>
+    <p>Please complete this form before your first class, private session, workshop or retreat. It helps me understand your needs and suggest suitable adjustments, so you can practise safely and comfortably. Everything you share is confidential and handled as described in the <a href="privacy.html">privacy policy</a>.</p>
+    <p>Under 18? A parent or guardian should complete this form with you.</p>
+
+    <!-- FORM: uses the same Formspree form as the contact form on the homepage.
+         Replace YOUR_FORM_ID below with the ID from formspree.io (both pages). -->
+    <form class="form" id="healthForm" data-form data-thanks="Thank you! Your health form has been sent. Ewelina will read it before your first class." action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="hidden" name="_subject" value="New health & wellbeing form">
+      <input type="hidden" name="form" value="Health & wellbeing form">
+
+      <fieldset>
+        <legend>1. Your details</legend>
+        <div class="two">
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>Date of birth<input name="date_of_birth" type="date" required></label>
+        </div>
+        <div class="two">
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <div class="two">
+          <label>Emergency contact name<input name="emergency_contact_name" required></label>
+          <label>Emergency contact phone<input name="emergency_contact_phone" type="tel" required></label>
+        </div>
+        <div class="two">
+          <label>Their relationship to you<input name="emergency_contact_relationship" required></label>
+          <label>Parent or guardian name (under 18s only)<input name="parent_guardian"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Your yoga experience</legend>
+        <p class="q">Have you practised yoga before?</p>
+        <div class="opts">
+          <label><input type="radio" name="experience" value="Yes, regularly" required> Yes, regularly</label>
+          <label><input type="radio" name="experience" value="Yes, occasionally"> Yes, occasionally</label>
+          <label><input type="radio" name="experience" value="No, complete beginner"> No, I’m a complete beginner</label>
+        </div>
+        <p class="q">Which classes are you interested in?</p>
+        <div class="opts">
+          <label><input type="checkbox" name="interests" value="Hatha"> Hatha</label>
+          <label><input type="checkbox" name="interests" value="Vinyasa Flow"> Vinyasa Flow</label>
+          <label><input type="checkbox" name="interests" value="Chair Yoga"> Chair Yoga</label>
+          <label><input type="checkbox" name="interests" value="Pranayama"> Pranayama</label>
+          <label><input type="checkbox" name="interests" value="Meditation"> Meditation</label>
+          <label><input type="checkbox" name="interests" value="Private one-to-one"> Private one-to-one</label>
+          <label><input type="checkbox" name="interests" value="Workshops"> Workshops</label>
+          <label><input type="checkbox" name="interests" value="Retreats"> Retreats</label>
+        </div>
+        <label>What would you like to get from your practice?<textarea name="goals" rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Your health</legend>
+        <p class="q">Do you have now, or have you had, any of the following? Tick all that apply.</p>
+        <div class="opts">
+          <label><input type="checkbox" name="conditions" value="Back or neck problems"> Back or neck problems</label>
+          <label><input type="checkbox" name="conditions" value="Joint, muscle or ligament injuries"> Joint, muscle or ligament injuries</label>
+          <label><input type="checkbox" name="conditions" value="Arthritis or osteoporosis"> Arthritis or osteoporosis</label>
+          <label><input type="checkbox" name="conditions" value="Heart or circulation conditions"> Heart or circulation conditions</label>
+          <label><input type="checkbox" name="conditions" value="High or low blood pressure"> High or low blood pressure</label>
+          <label><input type="checkbox" name="conditions" value="Breathing or respiratory conditions"> Breathing or respiratory conditions</label>
+          <label><input type="checkbox" name="conditions" value="Dizziness, fainting or balance difficulties"> Dizziness, fainting or balance difficulties</label>
+          <label><input type="checkbox" name="conditions" value="Neurological conditions"> Neurological conditions</label>
+          <label><input type="checkbox" name="conditions" value="Recent surgery or ongoing recovery"> Recent surgery or ongoing recovery</label>
+          <label><input type="checkbox" name="conditions" value="Pregnancy or recent childbirth"> Pregnancy or recent childbirth</label>
+          <label><input type="checkbox" name="conditions" value="Menopause symptoms affecting exercise"> Menopause symptoms affecting exercise</label>
+          <label><input type="checkbox" name="conditions" value="Diabetes or blood sugar concerns"> Diabetes or blood sugar concerns</label>
+          <label><input type="checkbox" name="conditions" value="Anxiety or panic symptoms"> Anxiety or panic symptoms</label>
+          <label><input type="checkbox" name="conditions" value="Allergies or other medical conditions"> Allergies or other medical conditions</label>
+          <label><input type="checkbox" name="conditions" value="Other health concerns"> Other health concerns</label>
+          <label><input type="checkbox" name="conditions" value="None of the above"> None of the above</label>
+        </div>
+        <label>If you ticked any of these, please tell me more if you’re comfortable doing so<textarea name="conditions_details" rows="3"></textarea></label>
+        <p class="q">Are you recovering from an injury, illness or operation?</p>
+        <div class="opts">
+          <label><input type="radio" name="recovering" value="Yes" required> Yes</label>
+          <label><input type="radio" name="recovering" value="No"> No</label>
+        </div>
+        <label>If yes, please give details<textarea name="recovering_details" rows="2"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Medication and allergies</legend>
+        <p class="q">Do you take any medication, or have any medical considerations, that could affect yoga, movement, heat or breathing exercises?</p>
+        <div class="opts">
+          <label><input type="radio" name="medication" value="Yes" required> Yes</label>
+          <label><input type="radio" name="medication" value="No"> No</label>
+          <label><input type="radio" name="medication" value="Prefer to discuss privately"> I’d prefer to discuss this privately</label>
+        </div>
+        <label>If yes, only what’s relevant to your practice<textarea name="medication_details" rows="2"></textarea></label>
+        <p class="q">Do you have any allergies or sensitivities I should know about?</p>
+        <div class="opts">
+          <label><input type="radio" name="allergies" value="Yes" required> Yes</label>
+          <label><input type="radio" name="allergies" value="No"> No</label>
+        </div>
+        <label>If yes, please explain<textarea name="allergies_details" rows="2"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Adjustments and support</legend>
+        <p class="q">Would any of these help you? Tick all that apply.</p>
+        <div class="opts">
+          <label><input type="checkbox" name="adjustments" value="A chair or extra support"> A chair or extra support</label>
+          <label><input type="checkbox" name="adjustments" value="Gentle or modified movements"> Gentle or modified movements</label>
+          <label><input type="checkbox" name="adjustments" value="Extra time changing positions"> Extra time changing positions</label>
+          <label><input type="checkbox" name="adjustments" value="Avoiding certain postures"> Avoiding certain postures</label>
+          <label><input type="checkbox" name="adjustments" value="Extra rest"> Extra rest</label>
+          <label><input type="checkbox" name="adjustments" value="Help with accessibility"> Help with accessibility</label>
+          <label><input type="checkbox" name="adjustments" value="No adjustments needed"> No adjustments needed</label>
+        </div>
+        <label>Anything else that would help you feel comfortable and supported<textarea name="adjustments_details" rows="2"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Pranayama and vigorous practice</legend>
+        <p class="q">Some sessions include specific pranayama techniques or more vigorous movement. Is there any reason you may need to avoid or modify these?</p>
+        <div class="opts">
+          <label><input type="radio" name="pranayama" value="Yes" required> Yes</label>
+          <label><input type="radio" name="pranayama" value="No"> No</label>
+          <label><input type="radio" name="pranayama" value="Unsure, would like to discuss"> Unsure, I’d like to discuss it first</label>
+        </div>
+        <label>Further information, if relevant<textarea name="pranayama_details" rows="2"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>7. Retreats (only if you’re joining one)</legend>
+        <label>Health, mobility or access needs for travel, rooms or activities<textarea name="retreat_needs" rows="2"></textarea></label>
+        <label>Dietary requirements or food allergies<textarea name="retreat_diet" rows="2"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>8. Your confirmation</legend>
+        <label class="consent"><input type="checkbox" name="confirm_accurate" value="Yes" required> <span>The information I have given is accurate and complete to the best of my knowledge, and I will tell Ewelina if my health or circumstances change.</span></label>
+        <label class="consent"><input type="checkbox" name="confirm_own_limits" value="Yes" required> <span>I will practise within my own abilities and stop if I feel pain, dizziness or discomfort. I may be asked to modify or avoid an activity if there is a safety concern.</span></label>
+        <label class="consent"><input type="checkbox" name="confirm_not_medical" value="Yes" required> <span>I understand that yoga is not medical treatment or a substitute for advice from a healthcare professional.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>9. Consent to use your health information</legend>
+        <p class="q">Health information is special category personal data. Yoga4U uses it only to understand your needs, suggest suitable adjustments and keep you safe. You can withdraw this consent at any time by emailing <a href="mailto:ewelina@yoga4u.uk">ewelina@yoga4u.uk</a>; if you do, some activities may not be suitable to offer you. This consent is separate from your booking.</p>
+        <label class="consent"><input type="checkbox" name="health_data_consent" value="Yes" required> <span>I have read the <a href="privacy.html">privacy policy</a> and I explicitly consent to Yoga4U collecting and using my health information for these purposes.</span></label>
+        <div class="two">
+          <label>Type your full name as your signature<input name="signature" required></label>
+          <label>Date<input name="signed_date" type="date" required></label>
+        </div>
+      </fieldset>
+
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" style="justify-self:start">Send my form <span class="arr" aria-hidden="true">→</span></button>
+      <p class="note" id="formNote" role="status" hidden></p>
+      <p class="small">Prefer to talk it through? Email <a href="mailto:ewelina@yoga4u.uk">ewelina@yoga4u.uk</a> or WhatsApp <a href="https://wa.me/447956898745" target="_blank" rel="noopener">+44 7956 898745</a>. I aim to reply within 24 hours.</p>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="bottom">
+      <span>© <span id="yr">2026</span> Yoga4U · Ewelina Szyrwiel</span>
+      <a href="index.html">Home</a> · <a href="terms.html">Booking terms</a> · <a href="privacy.html">Privacy policy</a>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
