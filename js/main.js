@@ -198,7 +198,7 @@
      (footer and contact page). An empty address keeps its button hidden. */
   const SOCIAL = {
     facebook: 'https://www.facebook.com/ewelina.szyrwiel.7',
-    instagram: '',  // e.g. https://www.instagram.com/yoga4u
+    instagram: 'https://www.instagram.com/ewelinaszyrwiel/',
     community: ''   // WhatsApp community invite, e.g. https://chat.whatsapp.com/…
   };
   const socialIcons = {
