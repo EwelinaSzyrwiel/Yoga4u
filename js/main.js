@@ -154,6 +154,35 @@
   $$('[data-interest]').forEach(a => a.addEventListener('click', () => {
     const sel = $('#interest'); if (sel) sel.value = a.dataset.interest;
   }));
+  /* ---------- tappable labels on cards: show practical info ----------
+     Each <button class="chip" data-tip="…"> opens a small panel under its list. */
+  $$('.chips').forEach((list, n) => {
+    const chips = $$('.chip[data-tip]', list);
+    if (!chips.length) return;
+    const panel = document.createElement('div');
+    panel.className = 'chip-panel'; panel.id = `chip-panel-${n}`; panel.hidden = true;
+    panel.setAttribute('role', 'region'); panel.setAttribute('aria-live', 'polite');
+    panel.innerHTML = `<button type="button" class="chip-close" aria-label="${PL ? 'Zamknij' : 'Close'}">×</button><b></b><p></p>`;
+    list.after(panel);
+    const close = () => { panel.hidden = true; chips.forEach(c => c.setAttribute('aria-expanded', 'false')); };
+    chips.forEach(chip => {
+      chip.setAttribute('aria-expanded', 'false'); chip.setAttribute('aria-controls', panel.id);
+      chip.addEventListener('click', () => {
+        const open = chip.getAttribute('aria-expanded') === 'true';
+        close();
+        if (open) return;
+        chip.setAttribute('aria-expanded', 'true');
+        panel.querySelector('b').textContent = chip.textContent;
+        panel.querySelector('p').textContent = chip.dataset.tip;
+        panel.hidden = false;
+        panel.classList.remove('show'); void panel.offsetWidth; panel.classList.add('show');
+      });
+    });
+    panel.querySelector('.chip-close').addEventListener('click', () => { const was = chips.find(c => c.getAttribute('aria-expanded') === 'true'); close(); was?.focus(); });
+    list.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); chips[0].focus(); } });
+  });
+
   /* ---------- social media + WhatsApp community ----------
      Paste the full addresses here; every page then shows the buttons
      (footer and contact page). An empty address keeps its button hidden. */

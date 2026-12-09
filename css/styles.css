@@ -766,3 +766,28 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .social a:hover { transform: translateY(-3px); background: var(--glow); color: #1E2823; border-color: var(--glow); }
 .social svg { width: 20px; height: 20px; }
 .social.with-text a { padding: 0 18px 0 14px; font-size: .92rem; font-weight: 500; background: var(--card); border-color: var(--line); }
+
+/* ---------- tappable card labels with practical info ---------- */
+.chips li:has(> .chip) { padding: 0; background: none; }
+.chip {
+  font: inherit; font-size: .8rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px 6px 12px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--accent-soft); color: var(--accent);
+  transition: background .25s, color .25s, border-color .25s, transform .3s var(--ease);
+}
+.chip::after { content: "+"; font-weight: 600; font-size: .95rem; line-height: 1; transition: transform .35s var(--ease); }
+.chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.chip[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
+.chip[aria-expanded="true"]::after { transform: rotate(45deg); }
+.chip-panel {
+  position: relative; margin-top: 12px; padding: 14px 38px 14px 16px; border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  font-size: .9rem; line-height: 1.55; color: var(--ink);
+}
+.chip-panel.show { animation: chip-in .45s var(--ease) both; }
+@keyframes chip-in { from { opacity: 0; transform: translateY(-6px); } }
+.chip-panel b { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 500; color: var(--accent); margin-bottom: 4px; }
+.chip-panel p { margin: 0; color: var(--muted); }
+.chip-close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: none; color: var(--muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.chip-close:hover { background: var(--accent-soft); color: var(--ink); }
+.about .chip-panel { max-width: 62ch; }
