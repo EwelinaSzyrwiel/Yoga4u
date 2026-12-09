@@ -197,7 +197,7 @@
      Paste the full addresses here; every page then shows the buttons
      (footer and contact page). An empty address keeps its button hidden. */
   const SOCIAL = {
-    facebook: '',   // e.g. https://www.facebook.com/yoga4u
+    facebook: 'https://www.facebook.com/ewelina.szyrwiel.7',
     instagram: '',  // e.g. https://www.instagram.com/yoga4u
     community: ''   // WhatsApp community invite, e.g. https://chat.whatsapp.com/…
   };
