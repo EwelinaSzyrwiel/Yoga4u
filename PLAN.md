@@ -18,7 +18,7 @@ Last updated: 9 December 2026. Tick items off (`[x]`) as they are done.
 - [ ] **Contact form:** create a free Formspree form and replace `YOUR_FORM_ID` in `index.html`
 - [x] **About Ewelina:** bio, philosophy and OriGym Level 3 qualification (still to add: insurance details)
 - [ ] **Copy check:** confirm the class texts (shortened where the original was cut off), FAQ answers and "How to book" steps
-- [x] **Privacy policy and booking terms:** rewritten from the corrected Yoga4U policy (still to add: business address, ICO registration number, payment provider)
+- [x] **Privacy policy and booking terms:** rewritten from the corrected Yoga4U policy (still to add: ICO registration number, payment provider)
 - [ ] **HTTPS:** confirm "Enforce HTTPS" is ticked in GitHub Pages settings once the certificate is issued
 
 ## Phase 2: Bring in students
