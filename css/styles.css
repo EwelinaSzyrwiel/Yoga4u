@@ -94,7 +94,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--accent); }
 .links a:hover::after, .links a.active::after { transform: scaleX(1); transform-origin: left; }
 .nav .btn { min-height: 44px; padding: 0 22px; font-size: .88rem; }
 .menu-btn { display: none; background: none; border: 0; color: var(--ink); width: 44px; height: 44px; cursor: pointer; }
-@media (max-width: 940px) {
+@media (max-width: 1180px) {
   .links {
     position: fixed; inset: 80px 0 auto 0; flex-direction: column; gap: 0; background: var(--bg);
     padding: 8px 22px 28px; border-bottom: 1px solid var(--line);
@@ -551,3 +551,69 @@ footer .bottom { display: flex; justify-content: space-between; gap: 16px; flex-
 .pay-small { margin: 0; font-size: .9rem; color: var(--muted); }
 @media (max-width: 1000px) { .week { grid-template-columns: repeat(4, 1fr); } .pay-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .week { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- dark mode ----------
+   Chosen with the moon/sun button in the header (saved in the browser);
+   first visit follows the device setting. A tiny script in each page's
+   <head> sets data-theme before the page paints, so there is no flash. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121815;
+  --surface: #19211D;
+  --card: #1E2823;
+  --ink: #E9E3D8;
+  --muted: #A3ACA5;
+  --line: #2F3A34;
+  --accent: #8FBBA2;
+  --accent-soft: #22332A;
+  --accent-ink: #0F1512;
+  --clay: #E0956A;
+  --glow: #E8B46C;
+  --ph-a: #1F2924; --ph-b: #27322C;
+  --shadow: 0 30px 60px -38px rgba(0, 0, 0, .8);
+}
+/* the deep bands (retreats, footer) stay deep, with light text */
+:root[data-theme="dark"] .retreats,
+:root[data-theme="dark"] footer:not(.pz-contact) { --ink: #0B100D; --bg: #ECE6DA; }
+/* deep green bands keep gold text readable */
+:root[data-theme="dark"] .tt-card.price,
+:root[data-theme="dark"] .pillars { --accent: #2B4A3B; --accent-ink: #ECE6DA; }
+:root[data-theme="dark"] .btn.wa { color: #fff; }
+:root[data-theme="dark"] .legal .draft { background: #3A2A1E; color: #F3D9C2; }
+:root[data-theme="dark"] .ph > img { filter: brightness(.92); }
+/* the Poland poster always looks like the printed poster */
+:root[data-theme="dark"] .poster {
+  --bg: #F7F3EC; --surface: #EFE8DC; --card: #FFFDF9; --ink: #1E2823; --muted: #5D665F;
+  --line: #DDD4C6; --accent: #2F5443; --accent-soft: #DCE5DC; --accent-ink: #F7F3EC;
+  --clay: #B0683F; --glow: #E2AE62;
+}
+:root[data-theme="dark"] .poster .ph > img, :root[data-theme="dark"] .poster img { filter: none; }
+@media print {
+  :root[data-theme="dark"] { --bg: #fff; --ink: #1E2823; --muted: #5D665F; color-scheme: light; }
+  .nav-tools { display: none; }
+}
+
+/* ---------- header tools: language + light/dark ---------- */
+.nav-tools { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; }
+.lang a, .lang span { text-decoration: none; padding: 6px 10px; border-radius: 999px; line-height: 1; color: var(--muted); }
+.lang span { background: var(--ink); color: var(--bg); }
+.lang a:hover { color: var(--ink); }
+.theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background .3s, border-color .3s, transform .5s var(--ease); }
+.theme-btn:hover { border-color: var(--ink); transform: rotate(-20deg); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: block; }
+:root[data-theme="dark"] .theme-btn .moon { display: none; }
+.links a { white-space: nowrap; }
+@media (max-width: 1360px) { .links { gap: 24px; } }
+
+@media (max-width: 1180px) { .nav-tools { margin-left: auto; } .nav .wrap { gap: 12px; } }
+@media (max-width: 380px) { .lang a, .lang span { padding: 6px 8px; } }
+:lang(pl) .slot::after { content: " · Zapisz się"; }
+/* Polish poster: longer words, slightly smaller type so it keeps its layout */
+@media (min-width: 641px) {
+  :lang(pl) .pz-key li { font-size: 2.2cqw; }
+  :lang(pl) .poster .pz-price .pz-offers { gap: 1.6cqw; }
+  :lang(pl) .poster .pz-price .pz-offers .pz-early { font-size: 1.6cqw !important; }
+}

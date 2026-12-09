@@ -6,6 +6,61 @@
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   if (/[?&]capture\b/.test(location.search)) document.body.classList.add('capture');
 
+  /* ---------- language: English pages, Polish pages in /pl ---------- */
+  const PL = document.documentElement.lang.startsWith('pl');
+  const T = PL ? {
+    in: 'Wdech', out: 'Wydech', breathe: 'Oddychaj', pause: 'Pauza', tapPause: 'Dotknij, by zatrzymać', tapResume: 'Dotknij, by wznowić',
+    dark: 'Włącz tryb ciemny', light: 'Włącz tryb jasny',
+    studioMsg: 'Dzień dobry Ewelino, w jakich godzinach są w tym tygodniu zajęcia w studiu w Chelsea Theatre? Chcę się zapisać.',
+    classMsg: (d, t) => `Dzień dobry Ewelino, chcę się zapisać na zajęcia online: ${d}, godz. ${t}. Proszę o dane do płatności.`,
+    studioLabel: 'Zapytaj o godziny zajęć w studiu w tym tygodniu', classLabel: (d, t) => `Zapisz się na zajęcia online: ${d}, ${t}`,
+    setup: 'Formularze online są właśnie przygotowywane. Na razie napisz na ewelina@yoga4u.uk albo na WhatsAppie, lub zadzwoń: +44 7956 898745. Dziękuję!',
+    thanks: 'Dziękuję! Wiadomość została wysłana. Ewelina wkrótce się odezwie.',
+    error: 'Przepraszamy, coś poszło nie tak. Napisz na ewelina@yoga4u.uk albo na WhatsAppie, lub zadzwoń: +44 7956 898745.'
+  } : {
+    in: 'Breathe in', out: 'Breathe out', breathe: 'Breathe', pause: 'Pause', tapPause: 'Tap to pause', tapResume: 'Tap to resume',
+    dark: 'Switch to dark mode', light: 'Switch to light mode',
+    studioMsg: 'Hello Ewelina, what are the studio class times at Chelsea Theatre this week? I’d like to book.',
+    classMsg: (d, t) => `Hello Ewelina, I’d like to book the online class on ${d} at ${t}. Please send me the payment details.`,
+    studioLabel: 'Ask for this week’s studio times', classLabel: (d, t) => `Book the online class on ${d} at ${t}`,
+    setup: 'Online forms are being set up. For now, please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745. Thank you!',
+    thanks: 'Thank you! Your message has been sent. Ewelina will be in touch soon.',
+    error: 'Sorry, something went wrong. Please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745.'
+  };
+
+  /* ---------- light / dark mode switch ---------- */
+  const root = document.documentElement;
+  const metaTheme = $('meta[name="theme-color"]');
+  let themeBtn = null;
+  const applyTheme = t => {
+    root.dataset.theme = t;
+    if (metaTheme) metaTheme.content = t === 'dark' ? '#121815' : '#2F5443';
+    if (themeBtn) {
+      const label = t === 'dark' ? T.light : T.dark;
+      themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
+    }
+  };
+  const navWrap = $('.nav .wrap');
+  if (navWrap) {
+    let tools = $('.nav-tools', navWrap);
+    if (!tools) { tools = document.createElement('div'); tools.className = 'nav-tools'; navWrap.insertBefore(tools, $('.menu-btn', navWrap)); }
+    themeBtn = document.createElement('button');
+    themeBtn.type = 'button'; themeBtn.className = 'theme-btn';
+    themeBtn.innerHTML = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+      + '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+    const lang = $('.lang', tools);
+    tools.insertBefore(themeBtn, lang ? lang.nextSibling : tools.firstChild);
+    themeBtn.addEventListener('click', () => {
+      const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(t);
+      try { localStorage.setItem('theme', t); } catch {}
+    });
+  }
+  const savedTheme = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+  applyTheme(savedTheme() || (darkMq.matches ? 'dark' : 'light'));
+  darkMq.addEventListener?.('change', e => { if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light'); });
+
   /* ---------- photos: show a calm placeholder until the file exists ---------- */
   $$('.ph > img').forEach(img => {
     const miss = () => img.parentElement.classList.add('missing');
@@ -36,14 +91,14 @@
   const br = $('#breath'), bt = $('#breathTxt');
   if (br) {
     let inhale = true, paused = false, timer;
-    const tick = () => { inhale = !inhale; bt.style.opacity = 0; setTimeout(() => { bt.textContent = inhale ? 'Breathe in' : 'Breathe out'; bt.style.opacity = 1; }, 300); };
+    const tick = () => { inhale = !inhale; bt.style.opacity = 0; setTimeout(() => { bt.textContent = inhale ? T.in : T.out; bt.style.opacity = 1; }, 300); };
     const start = () => { timer = setInterval(tick, 4000); };
-    if (!reduce) start(); else bt.textContent = 'Breathe';
+    if (!reduce) start(); else bt.textContent = T.breathe;
     br.addEventListener('click', () => {
       paused = !paused; br.classList.toggle('paused', paused);
-      br.querySelector('.hint').textContent = paused ? 'Tap to resume' : 'Tap to pause';
-      if (paused) { clearInterval(timer); bt.textContent = 'Pause'; }
-      else { bt.textContent = inhale ? 'Breathe in' : 'Breathe out'; if (!reduce) start(); }
+      br.querySelector('.hint').textContent = paused ? T.tapResume : T.tapPause;
+      if (paused) { clearInterval(timer); bt.textContent = T.pause; }
+      else { bt.textContent = inhale ? T.in : T.out; if (!reduce) start(); }
     });
   }
 
@@ -103,11 +158,11 @@
     const url = (book.dataset.bookingUrl || '').trim();
     $$('.slot, .slot-studio', book).forEach(a => {
       const what = a.dataset.time === 'studio'
-        ? 'Hello Ewelina, what are the studio class times at Chelsea Theatre this week? I’d like to book.'
-        : `Hello Ewelina, I’d like to book the online class on ${a.dataset.day} at ${a.dataset.time}. Please send me the payment details.`;
+        ? T.studioMsg
+        : T.classMsg(a.dataset.day, a.dataset.time);
       a.href = url && a.dataset.time !== 'studio' ? url : 'https://wa.me/447956898745?text=' + encodeURIComponent(what);
       a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', a.dataset.time === 'studio' ? 'Ask for this week’s studio times' : `Book the online class on ${a.dataset.day} at ${a.dataset.time}`);
+      a.setAttribute('aria-label', a.dataset.time === 'studio' ? T.studioLabel : T.classLabel(a.dataset.day, a.dataset.time));
     });
   }
 
@@ -118,16 +173,16 @@
       e.preventDefault();
       const say = msg => { note.textContent = msg; note.hidden = false; note.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
       if (form.action.includes('YOUR_FORM_ID')) {
-        say('Online forms are being set up. For now, please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745. Thank you!');
+        say(T.setup);
         return;
       }
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       try {
         const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error();
-        form.reset(); say(form.dataset.thanks || 'Thank you! Your message has been sent. Ewelina will be in touch soon.');
+        form.reset(); say(form.dataset.thanks || T.thanks);
       } catch {
-        say('Sorry, something went wrong. Please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745.');
+        say(T.error);
       } finally { btn.disabled = false; }
     });
   });
