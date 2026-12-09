@@ -2,6 +2,11 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* ---------- old one-page links (yoga4u.uk/#book) open the new pages ---------- */
+  const oldHash = location.hash.slice(1);
+  if (['classes', 'timetable', 'book', 'about', 'retreats', 'gallery', 'faq', 'contact'].includes(oldHash) && !document.getElementById(oldHash)) {
+    location.replace(oldHash + '.html'); return;
+  }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   if (/[?&]capture\b/.test(location.search)) document.body.classList.add('capture');
@@ -80,7 +85,7 @@
   }
   // highlight the section in view
   if ('IntersectionObserver' in window) {
-    const map = new Map($$('#links a').map(a => [a.getAttribute('href').slice(1), a]));
+    const map = new Map($$('#links a').filter(a => a.getAttribute('href').startsWith('#')).map(a => [a.getAttribute('href').slice(1), a]));
     const spy = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { map.forEach(a => a.classList.remove('active')); map.get(e.target.id)?.classList.add('active'); }
     }), { rootMargin: '-45% 0px -50% 0px' });
@@ -149,6 +154,41 @@
   $$('[data-interest]').forEach(a => a.addEventListener('click', () => {
     const sel = $('#interest'); if (sel) sel.value = a.dataset.interest;
   }));
+  /* ---------- social media + WhatsApp community ----------
+     Paste the full addresses here; every page then shows the buttons
+     (footer and contact page). An empty address keeps its button hidden. */
+  const SOCIAL = {
+    facebook: '',   // e.g. https://www.facebook.com/yoga4u
+    instagram: '',  // e.g. https://www.instagram.com/yoga4u
+    community: ''   // WhatsApp community invite, e.g. https://chat.whatsapp.com/…
+  };
+  const socialIcons = {
+    facebook: ['Facebook', '<path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z"/>'],
+    instagram: ['Instagram', '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1"/>'],
+    community: [PL ? 'Społeczność Yoga4U na WhatsAppie' : 'Yoga4U WhatsApp community', '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/>']
+  };
+  const socialLinks = Object.keys(SOCIAL).filter(k => /^https:\/\//.test(SOCIAL[k]));
+  if (socialLinks.length) {
+    const makeRow = withText => {
+      const ul = document.createElement('ul'); ul.className = 'social' + (withText ? ' with-text' : '');
+      ul.setAttribute('aria-label', PL ? 'Media społecznościowe' : 'Social media');
+      socialLinks.forEach(k => {
+        const [label, path] = socialIcons[k];
+        const li = document.createElement('li'); const a = document.createElement('a');
+        a.href = SOCIAL[k]; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', label); a.title = label;
+        a.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${path}</svg>` + (withText ? `<span>${k === 'community' ? (PL ? 'Dołącz do społeczności' : 'Join the community') : label}</span>` : '');
+        li.append(a); ul.append(li);
+      });
+      return ul;
+    };
+    const footCol = $('footer .top > div'); if (footCol) footCol.append(makeRow(false));
+    const contactCol = $('.contact .c-actions'); if (contactCol) contactCol.after(makeRow(true));
+  }
+
+  // cards and buttons link to contact.html?interest=… to pre-select the topic
+  const wanted = new URLSearchParams(location.search).get('interest');
+  const interestSel = $('#interest');
+  if (wanted && interestSel && [...interestSel.options].some(o => o.value === wanted)) interestSel.value = wanted;
 
   /* ---------- Book & pay: class buttons ----------
      Uses the Bookwhen page in data-booking-url once it is set;
