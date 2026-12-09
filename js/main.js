@@ -4,6 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+  if (/[?&]capture\b/.test(location.search)) document.body.classList.add('capture');
 
   /* ---------- photos: show a calm placeholder until the file exists ---------- */
   $$('.ph > img').forEach(img => {
