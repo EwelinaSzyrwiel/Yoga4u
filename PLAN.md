@@ -15,6 +15,7 @@ Last updated: 9 December 2026. Tick items off (`[x]`) as they are done.
 ## Phase 1: Ready to go live (needs content from Ewelina)
 
 - [ ] **Photos:** hero, About and link-preview photos added; still needed: class, retreat and gallery photos. Add to `images/` using the names in `images/README.md`, plus `og-share.jpg` (1200×630) for link previews
+- [ ] **Bookings and payments:** create a Bookwhen account (with PayPal business and Zoom connected) and put its address in `data-booking-url` in the Book & pay section of `index.html`
 - [ ] **Contact and health forms:** both are built (`index.html`, `health.html`); create a free Formspree form with ewelina@yoga4u.uk and replace `YOUR_FORM_ID` in both files
 - [x] **About Ewelina:** bio, philosophy and OriGym Level 3 qualification (still to add: insurance details)
 - [ ] **Copy check:** confirm the class texts (shortened where the original was cut off), FAQ answers and "How to book" steps

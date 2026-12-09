@@ -527,3 +527,27 @@ footer .bottom { display: flex; justify-content: space-between; gap: 16px; flex-
 .poster .pz-price .pz-sub { font-size: 1.7cqw; }
 @media (max-width: 640px) { .poster .pz-price .pz-offers { flex-wrap: wrap; } .poster .pz-price .pz-offers .pz-early { font-size: .85rem !important; white-space: normal; } .poster .pz-price .pz-sub { font-size: .8rem; } }
 @media (max-width: 640px) { .pz-price p:first-child { white-space: normal; } }
+
+/* ---------- Book & pay ---------- */
+.book { background: var(--surface); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.week .day { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px; display: grid; gap: 8px; align-content: start; text-align: center; }
+.week h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.slot { display: block; text-decoration: none; cursor: pointer; background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 9px 10px; font-weight: 600; font-size: .95rem; transition: background .25s, transform .25s var(--ease); }
+.slot::after { content: " · Book"; font-weight: 400; opacity: .75; font-size: .82rem; }
+.slot:hover, .slot:focus-visible { background: var(--clay); transform: translateY(-2px); }
+.week-note { margin: 16px 0 0; color: var(--muted); font-size: .95rem; }
+.week-note a { color: var(--accent); cursor: pointer; }
+.pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: clamp(36px, 5vw, 56px); }
+.pay-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
+.pay-steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; align-items: start; }
+.pay-steps li::before { content: counter(s); grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); font-family: var(--display); font-size: 1.6rem; color: var(--accent); }
+.pay-steps b { font-family: var(--display); font-size: 1.6rem; font-weight: 500; }
+.pay-steps span { color: var(--muted); }
+.pay-ways { display: grid; gap: 14px; align-content: start; }
+.pay-way { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.pay-way h3 { font-size: 1.6rem; margin-bottom: 6px; }
+.pay-way p { margin: 0; color: var(--muted); }
+.pay-small { margin: 0; font-size: .9rem; color: var(--muted); }
+@media (max-width: 1000px) { .week { grid-template-columns: repeat(4, 1fr); } .pay-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .week { grid-template-columns: 1fr 1fr; } }
