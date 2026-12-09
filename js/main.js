@@ -94,27 +94,26 @@
     const sel = $('#interest'); if (sel) sel.value = a.dataset.interest;
   }));
 
-  /* ---------- contact form (Formspree-ready) ---------- */
-  const form = $('#contactForm'), note = $('#formNote');
-  if (form) {
+  /* ---------- contact and health forms (Formspree) ---------- */
+  $$('form[data-form]').forEach(form => {
+    const note = form.querySelector('.note');
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const say = msg => { note.textContent = msg; note.hidden = false; };
+      const say = msg => { note.textContent = msg; note.hidden = false; note.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
       if (form.action.includes('YOUR_FORM_ID')) {
-        say('Online messages are being set up. For now, please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745. Thank you!');
+        say('Online forms are being set up. For now, please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745. Thank you!');
         return;
       }
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       try {
         const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error();
-        form.reset(); say('Thank you! Your message has been sent. Ewelina will be in touch soon.');
+        form.reset(); say(form.dataset.thanks || 'Thank you! Your message has been sent. Ewelina will be in touch soon.');
       } catch {
         say('Sorry, something went wrong. Please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745.');
       } finally { btn.disabled = false; }
     });
-  }
-
+  });
   /* ---------- gentle reveal on scroll ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     const els = $$('.rv').filter(el => el.getBoundingClientRect().top > innerHeight);

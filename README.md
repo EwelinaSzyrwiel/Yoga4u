@@ -10,6 +10,7 @@ It is a plain static site (HTML + CSS + a little JavaScript) with no build step,
 ```
 index.html        Home page (all main sections)
 privacy.html      Privacy policy (from the corrected Yoga4U policy, Dec 2026)
+health.html       Health & wellbeing form (students fill it in before their first class)
 terms.html        Booking, cancellation and safety terms
 css/styles.css    All styling (colours and fonts are set at the top)
 js/main.js        Menu, breathing guide, retreat tabs, gallery, contact form
@@ -30,7 +31,7 @@ Then open http://localhost:8765.
 ## Before going live: checklist
 
 - [ ] Add photos to `images/` (names in `images/README.md`), including `og-share.jpg` for link previews
-- [ ] Create a free form at formspree.io and replace `YOUR_FORM_ID` in `index.html`
+- [ ] Create a free form at formspree.io and replace `YOUR_FORM_ID` in `index.html` and `health.html`
 - [x] Add a contact email address (ewelina@yoga4u.uk in the contact section, footer and privacy policy)
 - [ ] Review the privacy policy (the ICO has a free generator for small businesses)
 - [ ] Add qualifications, insurance and full bio to the About section
