@@ -815,3 +815,84 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .hub-card.portrait:hover .go { background: #fff; color: #1E2823; border-color: #fff; }
 :root[data-theme="dark"] .hub-card.portrait { --accent: #2B4A3B; --accent-ink: #ECE6DA; }
 @media (max-width: 600px) { .hub-pic { flex: none; min-height: 0; aspect-ratio: 718 / 897; } }
+
+/* ---------- "All pages" button at the top of each page ---------- */
+.page-top { padding-top: clamp(18px, 3vw, 28px); }
+.page-top .pn-all {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px 0 16px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink); font-size: .92rem; font-weight: 500;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), background .3s;
+}
+.page-top .pn-all:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--ink); }
+.page > .page-top + section { padding-top: clamp(28px, 4vw, 56px); }
+.page-next .wrap { justify-content: flex-end; }
+
+/* ---------- wide About photo on the homepage card ---------- */
+.hub-pic .cover { object-fit: cover; object-position: 50% 45%; transition: transform 1.2s var(--ease); }
+.hub-card.portrait:hover .hub-pic .cover { transform: scale(1.04); }
+@media (max-width: 600px) { .hub-pic { aspect-ratio: 16 / 10; } }
+
+/* ---------- photo credits on landscape photos ---------- */
+.ph { position: relative; }
+.ph figcaption.credit {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2; max-width: calc(100% - 20px);
+  padding: 4px 10px; border-radius: 999px; font-size: .7rem; line-height: 1.4;
+  background: rgba(0,0,0,.45); color: #fff; backdrop-filter: blur(6px);
+}
+.ph figcaption.credit a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- homepage: calm, equal cards in four clear groups ---------- */
+.hgroup { padding-top: clamp(28px, 4vw, 44px); margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); }
+.hgroup:first-child { margin-top: 0; }
+.hgroup-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 22px; }
+.hg-num { font-family: var(--serif, 'Cormorant Garamond', serif); font-size: 1.1rem; color: var(--clay); letter-spacing: .08em; min-width: 2.2ch; }
+.hgroup-head h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin: 0 0 4px; }
+.hgroup-head p { color: var(--muted); margin: 0; font-size: .95rem; }
+.hgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.hcard {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s;
+  animation: hub-pop .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms + 60ms);
+}
+.hcard:hover, .hcard:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; color: var(--ink); }
+.hc-pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--accent-soft); }
+.hc-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.hcard:hover .hc-pic img { transform: scale(1.04); }
+.hc-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 64px 24px 22px; flex: 1; }
+.hcard .k { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--clay); }
+.hc-title { font-family: var(--serif, 'Cormorant Garamond', serif); font-size: 1.55rem; line-height: 1.15; }
+.hc-text { color: var(--muted); font-size: .92rem; line-height: 1.55; }
+.hcard .go {
+  position: absolute; right: 18px; bottom: 22px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line); font-size: .95rem; transition: background .3s, color .3s, transform .4s var(--ease);
+}
+.hcard:hover .go, .hcard:focus-visible .go { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateX(3px); }
+@media (max-width: 960px) { .hgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hgrid { grid-template-columns: 1fr; } .hgroup-head { gap: 12px; } }
+
+/* ---------- Learn page ---------- */
+.learn { padding-block: clamp(28px, 4vw, 56px) clamp(56px, 7vw, 96px); }
+.learn-head { max-width: 760px; margin-bottom: clamp(32px, 5vw, 56px); }
+.learn-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.learn-jump a { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: .9rem; }
+.learn-jump a:hover { background: var(--ink); color: var(--bg); }
+.learn-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start;
+  padding-block: clamp(32px, 4vw, 52px); border-top: 1px solid var(--line); scroll-margin-top: 110px; }
+.learn-item .ph { aspect-ratio: 4 / 3.3; position: sticky; top: 110px; }
+.learn-txt .num { color: var(--clay); letter-spacing: .12em; font-size: .85rem; font-weight: 600; }
+.learn-txt h3 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin: 6px 0 14px; }
+.learn-txt p { color: var(--muted); line-height: 1.7; max-width: 62ch; }
+.learn-try { margin: 20px 0 26px; padding: 16px 20px; border-radius: 16px; background: var(--accent-soft); line-height: 1.6; }
+.learn-try b { display: block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.learn-txt h4 { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-family: inherit; font-weight: 600; margin: 0 0 10px; }
+.learn-links { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+.learn-links li { display: flex; flex-direction: column; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.learn-links a { color: var(--ink); font-weight: 500; }
+.learn-links a i { font-style: normal; color: var(--clay); }
+.learn-links span { color: var(--muted); font-size: .82rem; }
+.learn-note { margin-top: 24px; color: var(--muted); font-size: .85rem; max-width: 70ch; }
+@media (max-width: 800px) { .learn-item { grid-template-columns: 1fr; } .learn-item .ph { position: static; } }
+.hgroup-head { align-items: center; }
+.hg-num { font-family: "Cormorant Garamond", serif; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; }
+.hc-title { font-family: "Cormorant Garamond", serif; }

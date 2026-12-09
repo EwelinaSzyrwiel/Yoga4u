@@ -64,3 +64,11 @@ Then open http://localhost:8765.
 8. **Polish language version**, if useful for the Poland retreats.
 9. **Analytics:** a privacy-friendly option such as Plausible, so no cookie banner is needed.
 10. **Google Business Profile** for the studio address, to show up in local "yoga near me" searches.
+
+## Learn page and photos
+
+- `learn.html` / `pl/learn.html`: introduction to yoga philosophy, meditation and pranayama, with links to trusted outside reading (NHS, NIH, Internet Encyclopedia of Philosophy, Wikipedia).
+- All photos of people on the site are Ewelina's own.
+- Two landscape photos come from Wikimedia Commons and must keep their credit captions on `retreats.html`:
+  - `images/retreat-spain.jpg`: Tim Adams, CC BY 3.0 (Puente Nuevo, Ronda)
+  - `images/retreat-uk.jpg`: Julian Herzog, CC BY 4.0 (Derwentwater, Lake District)
