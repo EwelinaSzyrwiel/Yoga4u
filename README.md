@@ -8,7 +8,9 @@ It is a plain static site (HTML + CSS + a little JavaScript) with no build step,
 ## Structure
 
 ```
-index.html        Home page (all main sections)
+index.html        Home page: hero, cards that open each page, welcome text
+classes.html, timetable.html, book.html, about.html, retreats.html,
+gallery.html, faq.html, contact.html   One page per topic (the old homepage sections)
 privacy.html      Privacy policy (from the corrected Yoga4U policy, Dec 2026)
 health.html       Health & wellbeing form (students fill it in before their first class)
 retreat-poland.html  Poland retreat poster, June 2027 (images in images/poland/, poster.jpg to share)
@@ -34,7 +36,9 @@ Then open http://localhost:8765.
 ## Before going live: checklist
 
 - [ ] Add photos to `images/` (names in `images/README.md`), including `og-share.jpg` for link previews
-- [ ] Create a free form at formspree.io and replace `YOUR_FORM_ID` in `index.html`, `health.html`, `pl/index.html` and `pl/health.html`
+- [ ] Add the Facebook, Instagram and WhatsApp community addresses at `SOCIAL` near the middle of `js/main.js` (one place for every page)
+- [ ] Bookwhen address goes in `data-booking-url` in `book.html` and `pl/book.html`
+- [ ] Create a free form at formspree.io and replace `YOUR_FORM_ID` in `contact.html`, `health.html`, `pl/contact.html` and `pl/health.html`
 - [x] Add a contact email address (ewelina@yoga4u.uk in the contact section, footer and privacy policy)
 - [ ] Review the privacy policy (the ICO has a free generator for small businesses)
 - [ ] Add qualifications, insurance and full bio to the About section
