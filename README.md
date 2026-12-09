@@ -11,6 +11,7 @@ It is a plain static site (HTML + CSS + a little JavaScript) with no build step,
 index.html        Home page (all main sections)
 privacy.html      Privacy policy (from the corrected Yoga4U policy, Dec 2026)
 health.html       Health & wellbeing form (students fill it in before their first class)
+retreat-poland.html  Poland retreat poster, June 2027 (images in images/poland/, poster.jpg to share)
 terms.html        Booking, cancellation and safety terms
 css/styles.css    All styling (colours and fonts are set at the top)
 js/main.js        Menu, breathing guide, retreat tabs, gallery, contact form
