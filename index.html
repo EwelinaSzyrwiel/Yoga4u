@@ -58,11 +58,12 @@
       <li><a href="#classes">Classes</a></li>
       <li><a href="#about">About Ewelina</a></li>
       <li><a href="#timetable">Timetable &amp; prices</a></li>
+      <li><a href="#book">Book &amp; pay</a></li>
       <li><a href="#retreats">Retreats 2027</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn" href="#contact">Book a class</a>
+    <a class="btn" href="#book">Book a class</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18M3 16h18"/></svg>
     </button>
@@ -79,7 +80,7 @@
       <h1>Transform your life with breath and yoga. <em>Trust your energy.</em></h1>
       <p class="lead">Vinyasa Flow, Hatha, Chair Yoga and Pranayama with Ewelina Szyrwiel. Live online classes every day and in-person classes at Chelsea Theatre, London. All levels welcome: come as you are.</p>
       <div class="hero-cta">
-        <a class="btn" href="#contact">Book your first class: £10 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="#book">Book your first class: £10 <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#timetable">See the timetable</a>
       </div>
       <ul class="hero-facts">
@@ -246,8 +247,54 @@
           <li><span>Online class</span><b>£12</b></li>
           <li><span>Studio class (60 min)</span><b>£18</b></li>
         </ul>
-        <a class="btn" href="#contact">Book your first class <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="#book">Book your first class <span class="arr" aria-hidden="true">→</span></a>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOK & PAY ================= -->
+<!-- BOOKING: when the Bookwhen booking page is ready, put its address in data-booking-url below
+     (for example https://bookwhen.com/yoga4u). Every "Book" button then opens it.
+     While it is empty, the buttons open WhatsApp with the class already written in the message. -->
+<section class="book" id="book" data-booking-url="">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">Book &amp; pay</div>
+        <h2>Choose your class, <em>pay, breathe</em></h2>
+      </div>
+      <p class="lead">Pick a time below to book your place. Pay securely by PayPal or by bank transfer, and you’ll get an email confirming your payment with your Zoom link.</p>
+    </div>
+
+    <div class="week rv" aria-label="Weekly online classes">
+      <div class="day"><h3>Monday</h3><a class="slot" data-day="Monday" data-time="7:30 am">7:30 am</a><a class="slot" data-day="Monday" data-time="7:15 pm">7:15 pm</a></div>
+      <div class="day"><h3>Tuesday</h3><a class="slot" data-day="Tuesday" data-time="7:30 am">7:30 am</a><a class="slot" data-day="Tuesday" data-time="7:15 pm">7:15 pm</a></div>
+      <div class="day"><h3>Wednesday</h3><a class="slot" data-day="Wednesday" data-time="7:30 am">7:30 am</a><a class="slot" data-day="Wednesday" data-time="7:15 pm">7:15 pm</a></div>
+      <div class="day"><h3>Thursday</h3><a class="slot" data-day="Thursday" data-time="7:30 am">7:30 am</a><a class="slot" data-day="Thursday" data-time="7:15 pm">7:15 pm</a></div>
+      <div class="day"><h3>Friday</h3><a class="slot" data-day="Friday" data-time="7:30 am">7:30 am</a><a class="slot" data-day="Friday" data-time="7:15 pm">7:15 pm</a></div>
+      <div class="day"><h3>Saturday</h3><a class="slot" data-day="Saturday" data-time="9:00 am">9:00 am</a></div>
+      <div class="day"><h3>Sunday</h3><a class="slot" data-day="Sunday" data-time="9:00 am">9:00 am</a></div>
+    </div>
+    <p class="week-note">Live online on Zoom · UK time · £12 a class, first class £10. Studio classes at Chelsea Theatre: <a class="slot-studio" data-day="this week" data-time="studio">ask for this week’s times</a>.</p>
+
+    <div class="pay-grid">
+      <ol class="pay-steps rv">
+        <li><b>Book</b><span>Choose a class time above and fill in your details.</span></li>
+        <li><b>Pay</b><span>Pay by PayPal (you can also use a debit or credit card through PayPal), or choose bank transfer.</span></li>
+        <li><b>Get your link</b><span>You’ll receive an email confirming your payment, with the Zoom link for your class and a reminder before it starts.</span></li>
+      </ol>
+      <div class="pay-ways rv">
+        <div class="pay-way">
+          <h3>PayPal</h3>
+          <p>Pay online when you book. Your place is confirmed straight away and the Zoom link arrives by email.</p>
+        </div>
+        <div class="pay-way">
+          <h3>Bank transfer</h3>
+          <p>Choose bank transfer when you book and we’ll email you our account details. Please pay at least 24 hours before the class; your Zoom link is sent once the payment arrives.</p>
+        </div>
+        <p class="pay-small">New here? Please fill in the <a href="health.html">health form</a> before your first class. See our <a href="terms.html">booking terms</a> for cancellations and refunds.</p>
+      </div>
     </div>
   </div>
 </section>

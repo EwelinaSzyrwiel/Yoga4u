@@ -95,6 +95,22 @@
     const sel = $('#interest'); if (sel) sel.value = a.dataset.interest;
   }));
 
+  /* ---------- Book & pay: class buttons ----------
+     Uses the Bookwhen page in data-booking-url once it is set;
+     until then each button opens WhatsApp with the class written in. */
+  const book = $('#book');
+  if (book) {
+    const url = (book.dataset.bookingUrl || '').trim();
+    $$('.slot, .slot-studio', book).forEach(a => {
+      const what = a.dataset.time === 'studio'
+        ? 'Hello Ewelina, what are the studio class times at Chelsea Theatre this week? I’d like to book.'
+        : `Hello Ewelina, I’d like to book the online class on ${a.dataset.day} at ${a.dataset.time}. Please send me the payment details.`;
+      a.href = url && a.dataset.time !== 'studio' ? url : 'https://wa.me/447956898745?text=' + encodeURIComponent(what);
+      a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', a.dataset.time === 'studio' ? 'Ask for this week’s studio times' : `Book the online class on ${a.dataset.day} at ${a.dataset.time}`);
+    });
+  }
+
   /* ---------- contact and health forms (Formspree) ---------- */
   $$('form[data-form]').forEach(form => {
     const note = form.querySelector('.note');
