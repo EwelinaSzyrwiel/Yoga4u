@@ -14,16 +14,16 @@ Last updated: 9 December 2026. Tick items off (`[x]`) as they are done.
 
 ## Phase 1: Ready to go live (needs content from Ewelina)
 
-- [ ] **Photos:** add to `images/` using the names in `images/README.md`, plus `og-share.jpg` (1200×630) for link previews
+- [ ] **Photos:** hero, About and link-preview photos added; still needed: class, retreat and gallery photos. Add to `images/` using the names in `images/README.md`, plus `og-share.jpg` (1200×630) for link previews
 - [ ] **Contact form:** create a free Formspree form and replace `YOUR_FORM_ID` in `index.html`
-- [ ] **About Ewelina:** full bio, qualifications (training hours, certifications) and insurance
+- [x] **About Ewelina:** bio, philosophy and OriGym Level 3 qualification (still to add: insurance details)
 - [ ] **Copy check:** confirm the class texts (shortened where the original was cut off), FAQ answers and "How to book" steps
 - [ ] **Privacy policy:** review the draft (the ICO's free small-business generator helps), then remove the "Draft" box
 - [ ] **HTTPS:** confirm "Enforce HTTPS" is ticked in GitHub Pages settings once the certificate is issued
 
 ## Phase 2: Bring in students
 
-- [ ] **Timetable and prices:** weekly schedule (day, time, class, level, location), price list and a first-class offer
+- [x] **Timetable and prices:** online times, Chelsea Theatre studio, prices and £10 first class (still to add: studio class times)
 - [ ] **Online booking:** a booking tool (e.g. Momoyoga, TeamUp, Bsport or Calendly) linked from every "Book" button
 - [ ] **Testimonials:** real student quotes, used with permission
 - [ ] **Google Business Profile:** for the SW10 studio, so it appears in local "yoga near me" searches
