@@ -517,3 +517,13 @@ footer .bottom { display: flex; justify-content: space-between; gap: 16px; flex-
 .pz-trips b { display: inline-block; background: var(--glow); color: var(--ink); font-size: 1.6cqw; letter-spacing: .14em; text-transform: uppercase; border-radius: 99px; padding: .4cqw 1.4cqw; margin-right: 1cqw; vertical-align: middle; }
 .pz-strip img { aspect-ratio: 16 / 8; }
 @media (max-width: 640px) { .pz-trips { font-size: .85rem; margin-top: 10px !important; } .pz-trips b { font-size: .65rem; } }
+.pz-price { grid-template-columns: minmax(0, 1fr); }
+.pz-offers { display: flex; flex-wrap: wrap; gap: 1cqw 3cqw; }
+.pz-offers .pz-early { justify-self: start; font-size: 2cqw !important; }
+.pz-offers .pz-early + .pz-early span { background: var(--accent); }
+@media (max-width: 640px) { .pz-offers .pz-early { font-size: .9rem !important; } }
+.poster .pz-price .pz-offers { flex-wrap: nowrap; gap: 2.4cqw; }
+.poster .pz-price .pz-offers .pz-early { font-size: 1.8cqw !important; }
+.poster .pz-price .pz-sub { font-size: 1.7cqw; }
+@media (max-width: 640px) { .poster .pz-price .pz-offers { flex-wrap: wrap; } .poster .pz-price .pz-offers .pz-early { font-size: .85rem !important; white-space: normal; } .poster .pz-price .pz-sub { font-size: .8rem; } }
+@media (max-width: 640px) { .pz-price p:first-child { white-space: normal; } }
