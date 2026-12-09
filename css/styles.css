@@ -148,8 +148,14 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--accent); }
 @media (max-width: 880px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-art { order: -1; max-width: 440px; width: 100%; margin-inline: auto; }
-  .breath { left: auto; right: -8px; bottom: 26px; width: 128px; height: 128px; }
-  .breath .orb { inset: 33px; }
+  .breath { left: -10px; right: auto; top: 16%; bottom: auto; width: 112px; height: 112px; }
+  .breath .hint { display: none; }
+  .breath .orb { inset: 29px; }
+}
+@media (max-width: 480px) {
+  .breath { width: 92px; height: 92px; top: 14%; left: -6px; }
+  .breath .orb { inset: 22px; }
+  .breath .txt { font-size: .6rem; }
 }
 
 /* ---------- pillars strip ---------- */
