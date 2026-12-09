@@ -3,6 +3,8 @@
 Website for Yoga4U: yoga, pranayama and retreats with Ewelina Szyrwiel (London).
 It is a plain static site (HTML + CSS + a little JavaScript) with no build step, so it can be hosted free on Netlify, GitHub Pages or Cloudflare Pages.
 
+**The full project plan (done, next steps, phases and renewals) is in [PLAN.md](PLAN.md).**
+
 ## Structure
 
 ```
