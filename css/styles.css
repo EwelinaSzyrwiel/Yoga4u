@@ -791,3 +791,27 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .chip-close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: none; color: var(--muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
 .chip-close:hover { background: var(--accent-soft); color: var(--ink); }
 .about .chip-panel { max-width: 62ch; }
+
+/* ---------- show Ewelina's photos in full (no cropping) ---------- */
+/* hero: whole photo, soft rounded corners; breathing circle sits off the photo */
+.hero-art .ph { aspect-ratio: 782 / 978; border-radius: 160px 160px var(--radius) var(--radius); }
+.hero-art .ph > img { object-fit: contain; }
+.breath { left: -64px; bottom: -28px; }
+@media (max-width: 880px) { .breath { left: -12px; bottom: -40px; } .hero-art { margin-bottom: 40px; } }
+/* About page portrait: whole photo */
+.about .ph { aspect-ratio: 718 / 897; border-radius: var(--radius); }
+.about .ph > img { object-fit: contain; }
+/* homepage "About Ewelina" card: whole photo on a soft blurred copy, text below */
+.hub-card.portrait { padding: 0; gap: 0; justify-content: flex-start; border: 0; background: var(--accent); color: var(--accent-ink); }
+.hub-pic { position: relative; flex: 1 1 auto; min-height: 320px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
+.hub-pic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hub-pic .blur { object-fit: cover; filter: blur(24px) brightness(.8) saturate(1.1); transform: scale(1.15); }
+.hub-pic .full { object-fit: contain; transition: transform 1.2s var(--ease); }
+.hub-card.portrait:hover .hub-pic .full { transform: scale(1.03); }
+.hub-card.portrait .hub-txt { padding: 18px 24px 22px; }
+.hub-card.portrait .k { color: var(--glow); }
+.hub-card.portrait p { color: color-mix(in srgb, var(--accent-ink) 82%, transparent); }
+.hub-card.portrait .go { border-color: rgba(255, 255, 255, .6); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hub-card.portrait:hover .go { background: #fff; color: #1E2823; border-color: #fff; }
+:root[data-theme="dark"] .hub-card.portrait { --accent: #2B4A3B; --accent-ink: #ECE6DA; }
+@media (max-width: 600px) { .hub-pic { flex: none; min-height: 0; aspect-ratio: 718 / 897; } }
