@@ -8,6 +8,16 @@
     location.replace(oldHash + '.html'); return;
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // links like index.html#explore: scroll again once photos and fonts have loaded,
+  // otherwise the page lands too far down while images are still arriving
+  if (location.hash.length > 1) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      const settle = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      addEventListener('load', settle);
+      document.fonts?.ready.then(settle);
+    }
+  }
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   if (/[?&]capture\b/.test(location.search)) document.body.classList.add('capture');
 
