@@ -187,6 +187,34 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--accent); }
 .chips li { font-size: .8rem; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 .card .more { margin-top: 6px; align-self: flex-start; font-size: .9rem; font-weight: 500; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--clay); padding-bottom: 2px; }
 
+.grid.four { grid-template-columns: repeat(4, 1fr); }
+.grid.four .card h3 { font-size: 1.6rem; }
+@media (max-width: 1100px) { .grid.four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 660px) { .grid.four { grid-template-columns: 1fr; } }
+.intro .body strong { color: var(--ink); font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- timetable & prices ---------- */
+.tt-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: clamp(18px, 2.4vw, 30px); }
+@media (max-width: 1000px) { .tt-grid { grid-template-columns: 1fr 1fr; } .tt-card.price { grid-column: 1 / -1; } }
+@media (max-width: 660px) { .tt-grid { grid-template-columns: 1fr; } }
+.tt-card { background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; gap: 14px; }
+.tt-card h3 { font-size: 2rem; }
+.tt { width: 100%; border-collapse: collapse; }
+.tt th, .tt td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.tt th { color: var(--muted); font-size: .92rem; padding-right: 12px; }
+.tt td { font-family: var(--display); font-size: 1.5rem; color: var(--accent); white-space: nowrap; padding-left: 12px; }
+.tt-where { font-weight: 500; }
+.tt-note { color: var(--muted); font-size: .95rem; }
+.tt-card.price { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tt-card.price .tag { color: var(--glow); }
+.prices { list-style: none; margin-bottom: 8px; }
+.prices li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--accent-ink) 22%, transparent); }
+.prices b { font-family: var(--display); font-size: 2rem; font-weight: 500; color: var(--glow); }
+.tt-card.price .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); margin-top: auto; align-self: flex-start; }
+.tt-card.price .btn:hover { background: var(--glow); border-color: var(--glow); }
+.chips.styles { margin-top: 22px; padding-top: 0; }
+
 /* ---------- how it works ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); list-style: none; counter-reset: s; margin-top: 56px; }
 .steps li { counter-increment: s; padding-top: 26px; border-top: 1px solid var(--line); }
