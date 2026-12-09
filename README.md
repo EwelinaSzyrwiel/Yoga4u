@@ -9,7 +9,8 @@ It is a plain static site (HTML + CSS + a little JavaScript) with no build step,
 
 ```
 index.html        Home page (all main sections)
-privacy.html      Privacy policy (draft, review before launch)
+privacy.html      Privacy policy (from the corrected Yoga4U policy, Dec 2026)
+terms.html        Booking, cancellation and safety terms
 css/styles.css    All styling (colours and fonts are set at the top)
 js/main.js        Menu, breathing guide, retreat tabs, gallery, contact form
 images/           Photos (see images/README.md for file names and sizes)
