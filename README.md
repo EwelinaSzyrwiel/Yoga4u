@@ -28,11 +28,18 @@ Then open http://localhost:8765.
 
 - [ ] Add photos to `images/` (names in `images/README.md`), including `og-share.jpg` for link previews
 - [ ] Create a free form at formspree.io and replace `YOUR_FORM_ID` in `index.html`
-- [ ] Add a contact email address (contact section, footer, privacy policy)
+- [x] Add a contact email address (ewelina@yoga4u.uk in the contact section, footer and privacy policy)
 - [ ] Review the privacy policy (the ICO has a free generator for small businesses)
 - [ ] Add qualifications, insurance and full bio to the About section
 - [ ] Check all copy with Ewelina (class descriptions were shortened where the original text was cut off)
-- [ ] Connect the yoga4u.uk domain to the host and turn on HTTPS
+- [x] Connect the yoga4u.uk domain to the host and turn on HTTPS (see "Hosting and domain" below)
+
+## Hosting and domain
+
+- **Host:** GitHub Pages, published from the `main` branch. The `CNAME` file tells Pages to serve the site at yoga4u.uk.
+- **Domain:** yoga4u.uk, registered at 123 Reg (paid until 26 Aug 2027, auto-renew off, so renew it before then).
+- **DNS (managed in 123 Reg):** `@` A records point to GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and `www` is a CNAME to `ewelinaszyrwiel.github.io`. Leave the MX and SPF (TXT) records alone: they deliver email.
+- **Email:** ewelina@yoga4u.uk (123 Reg Professional Email, renews 25 Aug 2027).
 
 ## Roadmap
 
