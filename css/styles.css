@@ -796,11 +796,12 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 /* hero: whole photo, soft rounded corners; breathing circle sits off the photo */
 .hero-art .ph { aspect-ratio: 782 / 978; border-radius: 160px 160px var(--radius) var(--radius); }
 .hero-art .ph > img { object-fit: contain; }
-.breath { left: -64px; bottom: -28px; }
-@media (max-width: 880px) { .breath { left: -12px; bottom: -40px; } .hero-art { margin-bottom: 40px; } }
-/* About page portrait: whole photo */
-.about .ph { aspect-ratio: 718 / 897; border-radius: var(--radius); }
-.about .ph > img { object-fit: contain; }
+/* breathing circle sits between Ewelina's raised hands (palms at ~32-50% across, ~20-30% down the photo) */
+.hero-art .breath { left: 40.7%; top: 24.8%; bottom: auto; right: auto; width: 14.5%; height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hero-art .breath .orb { inset: 22%; }
+.hero-art .breath .ring { box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.hero-art .breath .txt { font-size: clamp(.42rem, .9vw, .56rem); letter-spacing: .06em; text-align: center; line-height: 1.1; }
+.hero-art .breath .hint { display: none; }
 /* homepage "About Ewelina" card: whole photo on a soft blurred copy, text below */
 .hub-card.portrait { padding: 0; gap: 0; justify-content: flex-start; border: 0; background: var(--accent); color: var(--accent-ink); }
 .hub-pic { position: relative; flex: 1 1 auto; min-height: 320px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
