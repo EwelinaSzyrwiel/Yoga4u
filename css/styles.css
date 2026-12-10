@@ -902,3 +902,19 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .legal details.model-form { margin: 12px 0 24px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .legal details.model-form summary { cursor: pointer; font-weight: 600; }
 .legal details.model-form p { margin: 10px 0 0; font-size: .92rem; }
+
+/* ---------- a thought to take away ---------- */
+.thought { padding-block: clamp(40px, 6vw, 72px); text-align: center; }
+.thought .wrap { max-width: 860px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hub .thought { margin-top: clamp(28px, 4vw, 44px); padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.hub .thought .wrap { padding-inline: 0; }
+.thought .th-k { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--clay); }
+.thought blockquote { margin: 0; padding: 0; border: 0; }
+.thought blockquote p { margin: 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(1.7rem, 3.6vw, 2.8rem); line-height: 1.2; color: var(--ink); text-wrap: balance; }
+.thought blockquote p::before { content: "“"; color: var(--clay); }
+.thought blockquote p::after { content: "”"; color: var(--clay); }
+.thought .th-next { margin-top: 6px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: .85rem; cursor: pointer; transition: background .3s, color .3s; }
+.thought .th-next:hover { background: var(--ink); color: var(--bg); }
+.thought .th-in { animation: th-fade .7s var(--ease) both; }
+@keyframes th-fade { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .thought .th-in { animation: none; } }
