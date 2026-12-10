@@ -896,3 +896,8 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .hgroup-head { align-items: center; }
 .hg-num { font-family: "Cormorant Garamond", serif; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; }
 .hc-title { font-family: "Cormorant Garamond", serif; }
+
+/* ---------- model cancellation form on the terms page ---------- */
+.legal details.model-form { margin: 12px 0 24px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.legal details.model-form summary { cursor: pointer; font-weight: 600; }
+.legal details.model-form p { margin: 10px 0 0; font-size: .92rem; }
