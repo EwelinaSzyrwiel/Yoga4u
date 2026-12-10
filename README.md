@@ -77,5 +77,5 @@ Then open http://localhost:8765.
 
 - `terms.html`: classes, passes, workshops (Consumer Contracts Regulations 2013, Consumer Rights Act 2015), with the model cancellation form.
 - `retreat-terms.html`: retreats are package holidays (Package Travel Regulations 2018). **Do not take any retreat payment until insolvency protection is in place**, and name the provider in each booking confirmation.
-- Deposit 25%, balance 60 days before, cancellation scale 90/60/30 days: proposed defaults, so confirm they suit you.
+- Retreat payments: 3 instalments (30% at booking, 35% at 90 days, 35% at 60 days before). Cancellation scale 90/60/30 days: proposed defaults, so confirm they suit you.
 - `privacy.html`: still needs the ICO registration number and the email provider.
