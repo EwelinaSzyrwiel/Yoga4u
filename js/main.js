@@ -274,4 +274,53 @@
     }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => io.observe(el));
   }
+  /* ---------- a thought to take away: one reflective sentence on every page ---------- */
+  const THOUGHTS = PL ? [
+    'Oddech to jedyne miejsce, do którego zawsze możesz wrócić.',
+    'Yoga nie zaczyna się od elastyczności. Zaczyna się od tego, że przychodzisz.',
+    'Wolno nie znaczy leniwie. Wolno to sposób, w jaki ciało słucha.',
+    'Odpoczynek to nie nagroda. To część praktyki.',
+    'Pozycja nie jest celem. Celem jest to, jak się w niej czujesz.',
+    'Każdy wydech to małe odpuszczenie.',
+    'Siła rośnie po cichu, oddech po oddechu.',
+    'Mata to nie scena. To lustro.',
+    'Równowagi się nie znajduje. Równowagę się ćwiczy.',
+    'Dziesięć minut ciszy może zmienić kolejne dziesięć godzin.',
+    'Słuchaj ciała, zanim będzie musiało krzyczeć.',
+    'Nigdy nie jest za późno, by zacząć oddychać świadomie.'
+  ] : [
+    'Your breath is the one place you can always come home to.',
+    'Yoga doesn’t start with flexibility. It starts with showing up.',
+    'Slow is not lazy. Slow is how the body listens.',
+    'Rest is not a reward. It is part of the practice.',
+    'The pose is not the goal. How you feel in it is.',
+    'Every exhale is a small letting go.',
+    'Strength grows quietly, one breath at a time.',
+    'Your mat is not a stage. It is a mirror.',
+    'Balance isn’t something you find. It’s something you practise.',
+    'Ten minutes of stillness can change the next ten hours.',
+    'Listen to your body before it has to shout.',
+    'It is never too late to start breathing with intention.'
+  ];
+  const thoughtSpot = $('.page-next') || $('[aria-labelledby="hg3"]') || $('footer');
+  if (thoughtSpot && !document.body.classList.contains('legal-page') && !$('main.legal') && !$('.poster')) {
+    // a different sentence per page, changing each day
+    const seed = [...location.pathname].reduce((n, c) => n + c.charCodeAt(0), 0) + Math.floor(Date.now() / 864e5);
+    let ti = seed % THOUGHTS.length;
+    const box = document.createElement('aside');
+    box.className = 'thought';
+    box.setAttribute('aria-label', PL ? 'Myśl na dziś' : 'A thought for today');
+    box.innerHTML = `<div class="wrap"><span class="th-k">${PL ? 'Myśl na dziś' : 'A thought for today'}</span>
+      <blockquote aria-live="polite"><p></p></blockquote>
+      <button type="button" class="th-next">${PL ? 'Kolejna myśl' : 'Another thought'} <span aria-hidden="true">↻</span></button></div>`;
+    const p = box.querySelector('p');
+    const show = () => { p.textContent = THOUGHTS[ti]; };
+    show();
+    box.querySelector('.th-next').addEventListener('click', () => {
+      ti = (ti + 1) % THOUGHTS.length;
+      p.classList.remove('th-in'); void p.offsetWidth; show(); p.classList.add('th-in');
+    });
+    thoughtSpot.parentNode.insertBefore(box, thoughtSpot);
+  }
+
 })();
