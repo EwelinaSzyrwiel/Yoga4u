@@ -928,3 +928,6 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 }
 .hero-art .breath .orb { inset: 17%; background: radial-gradient(circle at 40% 35%, #FFFBF2, #F9E2B8 45%, #EDB86A); box-shadow: 0 0 24px rgba(255, 236, 200, .9); }
 .hero-art .breath .txt { color: #6A2E12; font-weight: 700; font-size: clamp(.56rem, 1.05vw, .74rem); letter-spacing: .08em; }
+
+/* bold words inside the small print stay small (only the headline price is large) */
+.pz-price .pz-sub b { font-family: inherit; font-size: inherit; line-height: inherit; font-weight: 700; color: var(--accent); }
