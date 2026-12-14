@@ -931,3 +931,7 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 
 /* bold words inside the small print stay small (only the headline price is large) */
 .pz-price .pz-sub b { font-family: inherit; font-size: inherit; line-height: inherit; font-weight: 700; color: var(--accent); }
+
+/* longer About story: keep the portrait at the top beside the text and let it stay in view while reading */
+.about .wrap { align-items: start; }
+@media (min-width: 881px) { .about .ph { position: sticky; top: 110px; } }
