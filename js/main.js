@@ -323,4 +323,11 @@
     thoughtSpot.parentNode.insertBefore(box, thoughtSpot);
   }
 
+  /* ---------- business card: turn it over to see the QR side ---------- */
+  $$('.bc-flip').forEach(btn => btn.addEventListener('click', () => {
+    const back = btn.parentNode.querySelector('.bc-card').classList.toggle('is-back');
+    btn.setAttribute('aria-pressed', back);
+    btn.querySelector('span').textContent = back ? btn.dataset.back : btn.dataset.front;
+  }));
+
 })();

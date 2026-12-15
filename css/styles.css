@@ -997,3 +997,13 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .ms-body p + p { margin-top: 14px; }
 .ms-note { font-size: .86rem; border-top: 1px solid var(--line); padding-top: 12px; }
 @media (max-width: 860px) { .m-story { grid-template-columns: 1fr; } }
+/* business card: front and back, turned with a button */
+.bc-side { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.bc-card { display: grid; width: 100%; }
+.bc-card img { grid-area: 1 / 1; transition: opacity .6s var(--ease); }
+.bc-card .bc-back, .bc-card.is-back img:first-child { opacity: 0; }
+.bc-card.is-back .bc-back { opacity: 1; }
+.bc-flip { font: inherit; font-size: .9rem; font-weight: 500; color: var(--accent); background: none; border: 1px solid color-mix(in srgb, var(--glow) 70%, var(--line)); border-radius: 999px; padding: 8px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.bc-flip:hover { background: color-mix(in srgb, var(--glow) 18%, transparent); }
+.bc-flip i { font-style: normal; transition: transform .6s var(--ease); }
+.bc-flip[aria-pressed="true"] i { transform: rotate(180deg); }
