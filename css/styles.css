@@ -214,6 +214,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--accent); }
 .tt-note { color: var(--muted); font-size: .95rem; }
 .tt-card.price { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .tt-card.price .tag { color: var(--glow); }
+.tt-card.price .tt-note { color: color-mix(in srgb, var(--accent-ink) 82%, transparent); }
 .prices { list-style: none; margin-bottom: 8px; }
 .prices li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--accent-ink) 22%, transparent); }
 .prices b { font-family: var(--display); font-size: 2rem; font-weight: 500; color: var(--glow); }
