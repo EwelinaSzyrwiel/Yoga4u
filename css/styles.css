@@ -1004,3 +1004,18 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .bc-flip:hover { background: color-mix(in srgb, var(--glow) 18%, transparent); }
 .bc-flip i { font-style: normal; transition: transform .6s var(--ease); }
 .bc-flip[aria-pressed="true"] i { transform: rotate(180deg); }
+
+/* ---------- Poland retreat: photo gallery under the poster ---------- */
+.pz-gallery { width: min(1200px, 100%); padding: clamp(40px, 6vw, 80px) 0 0; display: grid; gap: clamp(14px, 2vw, 22px); }
+.pz-gallery .center { margin-bottom: clamp(10px, 2vw, 24px); }
+.pz-gallery figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ph-a); }
+.pz-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.pz-gallery figure:hover img { transform: scale(1.04); }
+.pz-gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; color: #fff; font-size: .9rem; line-height: 1.35; background: linear-gradient(180deg, transparent, rgba(15, 25, 18, .75)); }
+.pzg-wide { aspect-ratio: 21 / 9; }
+.pzg-wide img { object-position: 50% 72%; }
+.pzg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2vw, 22px); }
+.pzg-row figure { aspect-ratio: 3 / 4; }
+@media (max-width: 900px) { .pzg-row { grid-template-columns: repeat(2, 1fr); } .pzg-row figure:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; } .pzg-wide { aspect-ratio: 4 / 3; } }
+@media print { .pz-gallery { display: none !important; } }
+.poster-page.capture .pz-gallery { display: none; }
