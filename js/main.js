@@ -164,9 +164,71 @@
   $$('[data-interest]').forEach(a => a.addEventListener('click', () => {
     const sel = $('#interest'); if (sel) sel.value = a.dataset.interest;
   }));
-  /* ---------- tappable labels on cards: show practical info ----------
+  /* ---------- class cards: short on the page, full text + tips on click ----------
+     A card with a description (.txt) and tip labels shows only its photo, title
+     and labels. Clicking anywhere on it opens a panel with the whole story and
+     every practical tip; clicking a label opens it at that tip. */
+  const xCards = $$('.card').filter(c => $('.txt', c) && $('.chip[data-tip]', c));
+  if (xCards.length) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'card-dlg';
+    dlg.setAttribute('aria-labelledby', 'card-dlg-title');
+    document.body.append(dlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.card-dlg-close')) dlg.close(); });
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('dlg-open'); dlg._from?.focus(); });
+    const openCard = (card, chip) => {
+      const img = $('.ph img', card);
+      const chips = $$('.chip[data-tip]', card);
+      dlg.innerHTML = `<div class="card-dlg-in">
+        <button type="button" class="card-dlg-close" aria-label="${PL ? 'Zamknij' : 'Close'}">×</button>
+        ${img ? `<figure class="card-dlg-ph"><img src="${img.src}" alt=""></figure>` : ''}
+        <div class="card-dlg-body">
+          <span class="tag"></span><h3 id="card-dlg-title"></h3><p class="sub"></p>
+          <div class="txt"></div>
+          <h4>${PL ? 'Praktyczne wskazówki' : 'Practical tips'}</h4>
+          <dl class="card-dlg-tips"></dl>
+        </div></div>`;
+      $('.tag', dlg).textContent = $('.tag', card)?.textContent || '';
+      $('h3', dlg).textContent = $('h3', card)?.textContent || '';
+      $('.sub', dlg).textContent = $('.sub', card)?.textContent || '';
+      $('.txt', dlg).innerHTML = $('.txt', card).innerHTML;
+      const dl = $('.card-dlg-tips', dlg);
+      let target = null;
+      chips.forEach(c => {
+        const wrap = document.createElement('div');
+        const dt = document.createElement('dt'); dt.textContent = c.textContent;
+        const dd = document.createElement('dd'); dd.textContent = c.dataset.tip;
+        wrap.append(dt, dd); dl.append(wrap);
+        if (c === chip) { target = wrap; wrap.classList.add('hl'); }
+      });
+      dlg._from = card;
+      document.documentElement.classList.add('dlg-open');
+      dlg.showModal();
+      $('.card-dlg-in', dlg).scrollTop = 0;
+      if (target) target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+    xCards.forEach(card => {
+      card.classList.add('card-x');
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.setAttribute('aria-label', `${$('.tag', card)?.textContent || ''}: ${PL ? 'czytaj więcej i zobacz wskazówki' : 'read more and see practical tips'}`);
+      const more = document.createElement('span');
+      more.className = 'card-more'; more.setAttribute('aria-hidden', 'true');
+      more.innerHTML = `${PL ? 'Czytaj więcej i wskazówki' : 'Read more & tips'} <span class="arr">→</span>`;
+      $('.chips', card).before(more);
+      $$('.chip', card).forEach(c => { c.tabIndex = -1; });
+      card.addEventListener('click', e => openCard(card, e.target.closest('.chip')));
+      card.addEventListener('keydown', e => {
+        if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(card); }
+      });
+    });
+  }
+
+  /* ---------- tappable labels elsewhere: show practical info ----------
      Each <button class="chip" data-tip="…"> opens a small panel under its list. */
   $$('.chips').forEach((list, n) => {
+    if (list.closest('.card-x')) return;
     const chips = $$('.chip[data-tip]', list);
     if (!chips.length) return;
     const panel = document.createElement('div');
