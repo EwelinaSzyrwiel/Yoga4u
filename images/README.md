@@ -16,3 +16,11 @@ Tip: export as JPG, longest side about 1600–2000px, under ~400 KB each (use sq
 | retreat-uk.jpg | Retreats: UK tab | Landscape 5:4 |
 | gallery-1.jpg … gallery-5.jpg | Gallery strip | Portrait 3:4 |
 | og-share.jpg | Preview image when the link is shared (WhatsApp, Facebook) | 1200×630 |
+
+## Logo stamp
+
+Every photo carries a small round Yoga4U phoenix stamp. For a new photo, run this once on the original (it overwrites the file):
+
+`powershell -ExecutionPolicy Bypass -File .claude/stamp-photos.ps1 images/new-photo.jpg`
+
+The unstamped originals are in the git history, before the "Logo stamp" commit.
