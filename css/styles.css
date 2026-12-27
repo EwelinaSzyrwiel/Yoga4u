@@ -1088,3 +1088,37 @@ html.dlg-open { overflow: hidden; }
 /* ---------- gold text on the deep green bands ---------- */
 footer .logo b { color: var(--glow); }
 .tt-card.price { --glow: #F0C784; }
+
+/* =========================================================
+   Logo backgrounds (light mode): lotus green pages with a phoenix
+   gold glow, golden panels, cream cards. Dark mode is unchanged.
+   ========================================================= */
+:root:not([data-theme="dark"]) {
+  --bg: #C6D8A9;          /* lotus leaf green: the page */
+  --surface: #F2DC9C;     /* phoenix gold: the wide panels */
+  --card: #FFFBEE;        /* cream: cards and forms */
+  --muted: #3F4A42;
+  --line: #C3B987;
+  --accent: #23503A;
+  --accent-soft: #D5E3BF;
+  --clay: #573704;
+  --ph-a: #DDE7C6; --ph-b: #C6D8A9;
+}
+:root:not([data-theme="dark"]) body {
+  background:
+    radial-gradient(1100px 700px at 88% -6%, #F6DE98, transparent 72%),
+    radial-gradient(900px 700px at -10% 30%, color-mix(in srgb, #5E9A3C 38%, transparent), transparent 72%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+:root:not([data-theme="dark"]) .creds li { background: var(--card); }
+:root:not([data-theme="dark"]) :is(.form input, .form select, .form textarea) { background: #fff; border-color: #A9A274; }
+/* light text and buttons on the deep green bands stay cream */
+:root:not([data-theme="dark"]) :is(.retreats, footer:not(.pz-contact), .tt-card.price) { --ink: #1B3D2B; --bg: #FBF3DC; }
+@media print {
+  :root:not([data-theme="dark"]) { --bg: #fff; }
+  :root:not([data-theme="dark"]) body { background: #fff; }
+}
+/* small gold labels sit on cream so they stay easy to read */
+:root:not([data-theme="dark"]) .eyebrow { background: color-mix(in srgb, var(--card) 72%, transparent); }
+:root:not([data-theme="dark"]) .retreats .eyebrow { background: color-mix(in srgb, currentColor 11%, transparent); }
