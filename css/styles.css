@@ -1125,3 +1125,12 @@ footer .logo b { color: var(--glow); }
 
 /* poster: keep the activity labels inside the margin */
 @media (min-width: 641px) { .poster .pz-act { gap: .5cqw; } .poster .pz-act li { padding-inline: .95cqw; font-size: 1.72cqw; } }
+
+/* poster: six activity photos with a short label on each */
+.pz-strip figure { margin: 0; position: relative; overflow: hidden; border-radius: 1.6cqw; }
+.pz-strip figure img { width: 100%; display: block; border-radius: 0; object-fit: cover; aspect-ratio: 2 / 1; }
+.pz-strip figcaption { position: absolute; inset: auto 0 0 0; padding: 2.6cqw 1.4cqw .8cqw; color: #fff; font-weight: 600; font-size: 1.75cqw; line-height: 1.2; background: linear-gradient(transparent, rgba(15, 30, 20, .82)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media (max-width: 640px) { .pz-strip figure { border-radius: 10px; } .pz-strip figure img { aspect-ratio: 3 / 2; } .pz-strip figcaption { font-size: .8rem; padding: 26px 10px 8px; } }
+
+/* the taller poster still prints on one A4 page */
+@media print { .poster { width: 164mm; } }
