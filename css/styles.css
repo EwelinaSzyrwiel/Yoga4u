@@ -1176,7 +1176,7 @@ footer .logo b { color: var(--glow); }
 .sh-item { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(14px, 1.8vw, 22px); margin-bottom: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; }
 .sh-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .sh-pic { margin: 0; border-radius: 20px; padding: 16px 8px 14px; background: radial-gradient(circle at 50% 38%, #FFFDF5, #EDE8D2); color: #2A3A30; }
-.sh-pic.g-green { --g: #2F6B4A; --g2: #17402B; }
+.sh-pic.g-green { --g: #3C9560; --g2: #1E5A39; }
 .sh-pic.g-yellow { --g: #FFD23F; --g2: #B98212; }
 .sh-views { display: grid; grid-template-columns: 1fr 1fr; }
 .sh-view { display: block; text-align: center; min-width: 0; }
@@ -1194,3 +1194,17 @@ footer .logo b { color: var(--glow); }
 @media (min-width: 1201px) { .links { gap: 24px; } :lang(en) .links { gap: 14px; } :lang(en) .links a { font-size: .91rem; } }
 @media (min-width: 1181px) and (max-width: 1239px) { :lang(en) .links { gap: 14px; } :lang(en) .links a { font-size: .91rem; } :lang(en) .nav .nav-tools .btn { display: none; } }
 .sh-info .sh-price { font-family: var(--display); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--accent); margin: 0 0 14px; }
+/* Shop button in the top bar, visible also when the menu is folded away */
+.shop-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 15px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #F2D077; color: #3B2A08; font-size: .9rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.shop-btn svg { width: 18px; height: 18px; flex: none; }
+.shop-btn:hover, .shop-btn[aria-current] { background: #EDBE4B; }
+@media (min-width: 1181px) { .nav .wrap:has(.links) .shop-btn { display: none; } }
+@media (max-width: 480px) {
+  .nav-tools { gap: 6px; }
+  .nav .wrap { gap: 6px; padding-inline: 12px 4px; }
+  .nav .logo { font-size: 1.45rem; gap: 6px; }
+  .nav .lang > span[aria-current] { display: none; }
+  .shop-btn { padding: 0 11px; font-size: .86rem; }
+  .shop-btn svg { display: none; }
+}
+@media (max-width: 359px) { .nav .theme-btn { display: none; } .nav .logo { font-size: 1.25rem; } .nav .logo img { width: 32px; height: 32px; } }
