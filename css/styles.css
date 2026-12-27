@@ -1176,7 +1176,7 @@ footer .logo b { color: var(--glow); }
 .sh-item { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(14px, 1.8vw, 22px); margin-bottom: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; }
 .sh-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .sh-pic { margin: 0; border-radius: 20px; padding: 16px 8px 14px; background: radial-gradient(circle at 50% 38%, #FFFDF5, #EDE8D2); color: #2A3A30; }
-.sh-pic.g-green { --g: #2F6B4A; --g2: #17402B; }
+.sh-pic.g-green { --g: #3C9560; --g2: #1E5A39; }
 .sh-pic.g-yellow { --g: #FFD23F; --g2: #B98212; }
 .sh-views { display: grid; grid-template-columns: 1fr 1fr; }
 .sh-view { display: block; text-align: center; min-width: 0; }
