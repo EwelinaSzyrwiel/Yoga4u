@@ -24,22 +24,22 @@
   /* ---------- language: English pages, Polish pages in /pl ---------- */
   const PL = document.documentElement.lang.startsWith('pl');
   const T = PL ? {
-    in: 'Wdech', out: 'Wydech', breathe: 'Oddychaj', pause: 'Pauza', tapPause: 'Dotknij, by zatrzymać', tapResume: 'Dotknij, by wznowić',
+    in: 'Wdech', out: 'Wydech', breathe: 'Oddychaj', pause: 'Pauza', tapPause: 'Dotknij, aby zatrzymać', tapResume: 'Dotknij, aby wznowić',
     dark: 'Włącz tryb ciemny', light: 'Włącz tryb jasny',
-    studioMsg: 'Dzień dobry Ewelino, w jakich godzinach są w tym tygodniu zajęcia w studiu w Chelsea Theatre? Chcę się zapisać.',
-    classMsg: (d, t) => `Dzień dobry Ewelino, chcę się zapisać na zajęcia online: ${d}, godz. ${t}. Proszę o dane do płatności.`,
+    studioMsg: 'Dzień dobry, w jakich godzinach odbywają się w tym tygodniu zajęcia w Chelsea Theatre? Chcę się zapisać.',
+    classMsg: (d, t) => `Dzień dobry, chcę się zapisać na zajęcia online: ${d}, godz. ${t}. Proszę o dane do płatności.`,
     studioLabel: 'Zapytaj o godziny zajęć w studiu w tym tygodniu', classLabel: (d, t) => `Zapisz się na zajęcia online: ${d}, ${t}`,
-    setup: 'Formularze online są właśnie przygotowywane. Na razie napisz na ewelina@yoga4u.uk albo na WhatsAppie, lub zadzwoń: +44 7956 898745. Dziękuję!',
-    thanks: 'Dziękuję! Wiadomość została wysłana. Ewelina wkrótce się odezwie.',
-    error: 'Przepraszamy, coś poszło nie tak. Napisz na ewelina@yoga4u.uk albo na WhatsAppie, lub zadzwoń: +44 7956 898745.'
+    setup: 'Formularz online jeszcze nie działa. Napisz na ewelina@yoga4u.uk lub na WhatsAppie albo zadzwoń: +44 7956 898745. Dziękuję!',
+    thanks: 'Dziękuję! Wiadomość została wysłana. Wkrótce się odezwę.',
+    error: 'Przepraszamy, coś poszło nie tak. Napisz na ewelina@yoga4u.uk lub na WhatsAppie albo zadzwoń: +44 7956 898745.'
   } : {
     in: 'Breathe in', out: 'Breathe out', breathe: 'Breathe', pause: 'Pause', tapPause: 'Tap to pause', tapResume: 'Tap to resume',
     dark: 'Switch to dark mode', light: 'Switch to light mode',
     studioMsg: 'Hello Ewelina, what are the studio class times at Chelsea Theatre this week? I’d like to book.',
     classMsg: (d, t) => `Hello Ewelina, I’d like to book the online class on ${d} at ${t}. Please send me the payment details.`,
     studioLabel: 'Ask for this week’s studio times', classLabel: (d, t) => `Book the online class on ${d} at ${t}`,
-    setup: 'Online forms are being set up. For now, please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745. Thank you!',
-    thanks: 'Thank you! Your message has been sent. Ewelina will be in touch soon.',
+    setup: 'Our online form is not available yet. Please email ewelina@yoga4u.uk, or call or WhatsApp +44 7956 898745. Thank you.',
+    thanks: 'Thank you. Your message has been sent and Ewelina will reply soon.',
     error: 'Sorry, something went wrong. Please email ewelina@yoga4u.uk, or WhatsApp or call +44 7956 898745.'
   };
 
@@ -338,22 +338,22 @@
   }
   /* ---------- a thought to take away: one reflective sentence on every page ---------- */
   const THOUGHTS = PL ? [
-    'Oddech to jedyne miejsce, do którego zawsze możesz wrócić.',
-    'Yoga nie zaczyna się od elastyczności. Zaczyna się od tego, że przychodzisz.',
-    'Wolno nie znaczy leniwie. Wolno to sposób, w jaki ciało słucha.',
-    'Odpoczynek to nie nagroda. To część praktyki.',
-    'Pozycja nie jest celem. Celem jest to, jak się w niej czujesz.',
-    'Każdy wydech to małe odpuszczenie.',
-    'Siła rośnie po cichu, oddech po oddechu.',
-    'Mata to nie scena. To lustro.',
-    'Równowagi się nie znajduje. Równowagę się ćwiczy.',
-    'Dziesięć minut ciszy może zmienić kolejne dziesięć godzin.',
-    'Słuchaj ciała, zanim będzie musiało krzyczeć.',
-    'Nigdy nie jest za późno, by zacząć oddychać świadomie.'
+    'Do oddechu zawsze możesz wrócić.',
+    'Nie trzeba być rozciągniętym, żeby zacząć. Wystarczy przyjść.',
+    'Zwolnij, a usłyszysz, co mówi ciało.',
+    'Na odpoczynek nie trzeba zasłużyć. To część praktyki.',
+    'Nieważne, jak wygląda pozycja. Ważne, jak się w niej czujesz.',
+    'Z każdym wydechem coś odpuszczasz.',
+    'Siła przychodzi po cichu, z każdym kolejnym oddechem.',
+    'Na macie nie ma widowni. Ćwiczysz dla siebie.',
+    'Równowaga nie przychodzi sama. Trzeba ją ćwiczyć.',
+    'Dziesięć minut ciszy potrafi odmienić cały dzień.',
+    'Słuchaj ciała, zanim zacznie boleć.',
+    'Na świadomy oddech nigdy nie jest za późno.'
   ] : [
-    'Your breath is the one place you can always come home to.',
-    'Yoga doesn’t start with flexibility. It starts with showing up.',
-    'Slow is not lazy. Slow is how the body listens.',
+    'Your breath is a place you can always return to.',
+    'Yoga does not begin with flexibility. It begins with showing up.',
+    'When you slow down, you begin to hear your body.',
     'Rest is not a reward. It is part of the practice.',
     'The pose is not the goal. How you feel in it is.',
     'Every exhale is a small letting go.',
@@ -361,7 +361,7 @@
     'Your mat is not a stage. It is a mirror.',
     'Balance isn’t something you find. It’s something you practise.',
     'Ten minutes of stillness can change the next ten hours.',
-    'Listen to your body before it has to shout.',
+    'Listen to your body while it is still whispering.',
     'It is never too late to start breathing with intention.'
   ];
   const thoughtSpot = $('.page-next') || $('[aria-labelledby="hg3"]') || $('footer');

@@ -33,11 +33,11 @@
   <div class="wrap">
     <div class="eyebrow">Poufne</div>
     <h1>Formularz <em>zdrowotny</em></h1>
-    <p>Wypełnij ten formularz przed pierwszymi zajęciami, sesją indywidualną, warsztatami lub wyjazdem. Pomoże mi zrozumieć twoje potrzeby i zaproponować odpowiednie modyfikacje, abyś mógł/mogła ćwiczyć bezpiecznie i komfortowo. Wszystko, co przekażesz, jest poufne i traktowane zgodnie z <a href="privacy.html">polityką prywatności</a>.</p>
-    <p>Masz mniej niż 18 lat? Formularz powinien wypełnić z tobą rodzic lub opiekun.</p>
+    <p>Wypełnij ten formularz przed pierwszymi zajęciami, sesją indywidualną, warsztatami lub wyjazdem. Dzięki niemu poznam twoje potrzeby i odpowiednio dostosuję ćwiczenia, tak aby były bezpieczne i komfortowe. Wszystkie informacje są poufne i przetwarzane zgodnie z <a href="privacy.html">polityką prywatności</a>.</p>
+    <p>Masz mniej niż 18 lat? Wypełnij formularz razem z rodzicem lub opiekunem.</p>
 
     <!-- FORM: same Formspree ID as the English health.html. Answer values stay in English on purpose. -->
-    <form class="form" id="healthForm" data-form data-thanks="Dziękuję! Formularz zdrowotny został wysłany. Ewelina przeczyta go przed twoimi pierwszymi zajęciami." action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form class="form" id="healthForm" data-form data-thanks="Dziękuję! Formularz zdrowotny został wysłany. Przeczytam go przed twoimi pierwszymi zajęciami." action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
       <input type="hidden" name="_subject" value="New health & wellbeing form (PL)">
       <input type="hidden" name="form" value="Health & wellbeing form (Polish version)">
 
@@ -62,19 +62,19 @@
       </fieldset>
 
       <fieldset>
-        <legend>2. Twoje doświadczenie w yodze</legend>
-        <p class="q">Czy ćwiczysz lub ćwiczyłeś/ćwiczyłaś już yogę?</p>
+        <legend>2. Twoje doświadczenie w jodze</legend>
+        <p class="q">Czy masz już doświadczenie z jogą?</p>
         <div class="opts">
           <label><input type="radio" name="experience" value="Yes, regularly" required> Tak, regularnie</label>
           <label><input type="radio" name="experience" value="Yes, occasionally"> Tak, od czasu do czasu</label>
-          <label><input type="radio" name="experience" value="No, complete beginner"> Nie, zaczynam od zera</label>
+          <label><input type="radio" name="experience" value="No, complete beginner"> Nie, dopiero zaczynam</label>
         </div>
         <p class="q">Jakie zajęcia cię interesują?</p>
         <div class="opts">
           <label><input type="checkbox" name="interests" value="Hatha"> Hatha</label>
           <label><input type="checkbox" name="interests" value="Vinyasa Flow"> Vinyasa Flow</label>
-          <label><input type="checkbox" name="interests" value="Chair Yoga"> Yoga na krześle</label>
-          <label><input type="checkbox" name="interests" value="Pranayama"> Pranayama</label>
+          <label><input type="checkbox" name="interests" value="Chair Yoga"> Joga na krześle</label>
+          <label><input type="checkbox" name="interests" value="Pranayama"> Pranajama</label>
           <label><input type="checkbox" name="interests" value="Meditation"> Medytacja</label>
           <label><input type="checkbox" name="interests" value="Private one-to-one"> Sesje indywidualne</label>
           <label><input type="checkbox" name="interests" value="Workshops"> Warsztaty</label>
@@ -85,7 +85,7 @@
 
       <fieldset>
         <legend>3. Twoje zdrowie</legend>
-        <p class="q">Czy masz obecnie lub miałeś/miałaś któreś z poniższych? Zaznacz wszystkie, które cię dotyczą.</p>
+        <p class="q">Czy któryś z poniższych problemów dotyczy cię teraz lub dotyczył w przeszłości? Zaznacz wszystkie właściwe odpowiedzi.</p>
         <div class="opts">
           <label><input type="checkbox" name="conditions" value="Back or neck problems"> Problemy z plecami lub szyją</label>
           <label><input type="checkbox" name="conditions" value="Joint, muscle or ligament injuries"> Urazy stawów, mięśni lub więzadeł</label>
@@ -104,75 +104,75 @@
           <label><input type="checkbox" name="conditions" value="Other health concerns"> Inne problemy zdrowotne</label>
           <label><input type="checkbox" name="conditions" value="None of the above"> Żadne z powyższych</label>
         </div>
-        <label>Jeśli coś zaznaczyłeś/zaznaczyłaś, napisz więcej, jeśli czujesz się z tym komfortowo<textarea name="conditions_details" rows="3"></textarea></label>
-        <p class="q">Czy dochodzisz do siebie po urazie, chorobie lub operacji?</p>
+        <label>Jeśli chcesz, napisz więcej o zaznaczonych problemach<textarea name="conditions_details" rows="3"></textarea></label>
+        <p class="q">Czy wracasz do zdrowia po urazie, chorobie lub operacji?</p>
         <div class="opts">
           <label><input type="radio" name="recovering" value="Yes" required> Tak</label>
           <label><input type="radio" name="recovering" value="No"> Nie</label>
         </div>
-        <label>Jeśli tak, opisz szczegóły<textarea name="recovering_details" rows="2"></textarea></label>
+        <label>Jeśli tak, napisz więcej<textarea name="recovering_details" rows="2"></textarea></label>
       </fieldset>
 
       <fieldset>
         <legend>4. Leki i alergie</legend>
-        <p class="q">Czy przyjmujesz leki lub masz inne względy medyczne, które mogą mieć wpływ na yogę, ruch, ciepło lub ćwiczenia oddechowe?</p>
+        <p class="q">Czy przyjmujesz leki lub masz inne przeciwwskazania, które mogą mieć znaczenie przy jodze, wysiłku, wysokiej temperaturze lub ćwiczeniach oddechowych?</p>
         <div class="opts">
           <label><input type="radio" name="medication" value="Yes" required> Tak</label>
           <label><input type="radio" name="medication" value="No"> Nie</label>
-          <label><input type="radio" name="medication" value="Prefer to discuss privately"> Wolę porozmawiać o tym prywatnie</label>
+          <label><input type="radio" name="medication" value="Prefer to discuss privately"> Wolę porozmawiać o tym osobiście</label>
         </div>
-        <label>Jeśli tak, napisz tylko to, co ma znaczenie dla praktyki<textarea name="medication_details" rows="2"></textarea></label>
+        <label>Jeśli tak, napisz tylko to, co jest istotne podczas ćwiczeń<textarea name="medication_details" rows="2"></textarea></label>
         <p class="q">Czy masz alergie lub nadwrażliwości, o których powinnam wiedzieć?</p>
         <div class="opts">
           <label><input type="radio" name="allergies" value="Yes" required> Tak</label>
           <label><input type="radio" name="allergies" value="No"> Nie</label>
         </div>
-        <label>Jeśli tak, wyjaśnij<textarea name="allergies_details" rows="2"></textarea></label>
+        <label>Jeśli tak, napisz jakie<textarea name="allergies_details" rows="2"></textarea></label>
       </fieldset>
 
       <fieldset>
-        <legend>5. Modyfikacje i wsparcie</legend>
-        <p class="q">Czy coś z poniższych by ci pomogło? Zaznacz wszystkie, które cię dotyczą.</p>
+        <legend>5. Dostosowanie zajęć</legend>
+        <p class="q">Co ułatwiłoby ci ćwiczenie? Zaznacz wszystkie właściwe odpowiedzi.</p>
         <div class="opts">
-          <label><input type="checkbox" name="adjustments" value="A chair or extra support"> Krzesło lub dodatkowe wsparcie</label>
-          <label><input type="checkbox" name="adjustments" value="Gentle or modified movements"> Łagodne lub zmodyfikowane ruchy</label>
+          <label><input type="checkbox" name="adjustments" value="A chair or extra support"> Krzesło lub dodatkowe podparcie</label>
+          <label><input type="checkbox" name="adjustments" value="Gentle or modified movements"> Łagodniejsze wersje ćwiczeń</label>
           <label><input type="checkbox" name="adjustments" value="Extra time changing positions"> Więcej czasu na zmianę pozycji</label>
           <label><input type="checkbox" name="adjustments" value="Avoiding certain postures"> Unikanie niektórych pozycji</label>
           <label><input type="checkbox" name="adjustments" value="Extra rest"> Dodatkowy odpoczynek</label>
-          <label><input type="checkbox" name="adjustments" value="Help with accessibility"> Pomoc z dostępnością</label>
-          <label><input type="checkbox" name="adjustments" value="No adjustments needed"> Nie potrzebuję modyfikacji</label>
+          <label><input type="checkbox" name="adjustments" value="Help with accessibility"> Udogodnienia związane z dostępnością</label>
+          <label><input type="checkbox" name="adjustments" value="No adjustments needed"> Nie potrzebuję udogodnień</label>
         </div>
-        <label>Cokolwiek innego, co pomoże ci czuć się komfortowo i bezpiecznie<textarea name="adjustments_details" rows="2"></textarea></label>
+        <label>Co jeszcze pomoże ci czuć się swobodnie i bezpiecznie?<textarea name="adjustments_details" rows="2"></textarea></label>
       </fieldset>
 
       <fieldset>
-        <legend>6. Pranayama i intensywna praktyka</legend>
-        <p class="q">Niektóre zajęcia obejmują określone techniki pranayamy lub bardziej intensywny ruch. Czy jest powód, dla którego musisz ich unikać lub je modyfikować?</p>
+        <legend>6. Pranajama i intensywna praktyka</legend>
+        <p class="q">Niektóre zajęcia obejmują określone techniki pranajamy lub bardziej intensywny ruch. Czy z jakiegoś powodu musisz ich unikać lub wykonywać je w zmienionej formie?</p>
         <div class="opts">
           <label><input type="radio" name="pranayama" value="Yes" required> Tak</label>
           <label><input type="radio" name="pranayama" value="No"> Nie</label>
-          <label><input type="radio" name="pranayama" value="Unsure, would like to discuss"> Nie wiem, wolę najpierw porozmawiać</label>
+          <label><input type="radio" name="pranayama" value="Unsure, would like to discuss"> Nie wiem, chcę najpierw porozmawiać</label>
         </div>
         <label>Dodatkowe informacje, jeśli są istotne<textarea name="pranayama_details" rows="2"></textarea></label>
       </fieldset>
 
       <fieldset>
-        <legend>7. Wyjazdy (tylko jeśli bierzesz udział)</legend>
+        <legend>7. Wyjazdy (wypełnij, jeśli jedziesz z nami)</legend>
         <label>Potrzeby zdrowotne, ruchowe lub dotyczące dostępności w podróży, pokojach lub podczas zajęć<textarea name="retreat_needs" rows="2"></textarea></label>
         <label>Wymagania dietetyczne lub alergie pokarmowe<textarea name="retreat_diet" rows="2"></textarea></label>
       </fieldset>
 
       <fieldset>
-        <legend>8. Twoje potwierdzenie</legend>
+        <legend>8. Oświadczenia</legend>
         <label class="consent"><input type="checkbox" name="confirm_accurate" value="Yes" required> <span>Podane przeze mnie informacje są prawdziwe i kompletne zgodnie z moją najlepszą wiedzą. Poinformuję Ewelinę, jeśli mój stan zdrowia lub sytuacja się zmieni.</span></label>
-        <label class="consent"><input type="checkbox" name="confirm_own_limits" value="Yes" required> <span>Będę ćwiczyć w granicach swoich możliwości i przerwę, jeśli poczuję ból, zawroty głowy lub dyskomfort. Ze względów bezpieczeństwa mogę zostać poproszony/poproszona o zmodyfikowanie lub pominięcie ćwiczenia.</span></label>
-        <label class="consent"><input type="checkbox" name="confirm_not_medical" value="Yes" required> <span>Rozumiem, że yoga nie jest leczeniem ani nie zastępuje porady specjalisty.</span></label>
+        <label class="consent"><input type="checkbox" name="confirm_own_limits" value="Yes" required> <span>Będę ćwiczyć w granicach swoich możliwości i przerwę, jeśli poczuję ból, zawroty głowy lub dyskomfort. Przyjmuję do wiadomości, że ze względów bezpieczeństwa prowadząca może poprosić mnie o zmianę lub pominięcie ćwiczenia.</span></label>
+        <label class="consent"><input type="checkbox" name="confirm_not_medical" value="Yes" required> <span>Rozumiem, że joga nie jest leczeniem ani nie zastępuje porady specjalisty.</span></label>
       </fieldset>
 
       <fieldset>
         <legend>9. Zgoda na wykorzystanie informacji o zdrowiu</legend>
         <p class="q">Informacje o zdrowiu to szczególna kategoria danych osobowych. Yoga4U wykorzystuje je wyłącznie po to, by zrozumieć twoje potrzeby, zaproponować odpowiednie modyfikacje i zadbać o twoje bezpieczeństwo. Możesz wycofać tę zgodę w każdej chwili, pisząc na <a href="mailto:ewelina@yoga4u.uk">ewelina@yoga4u.uk</a>; wtedy niektóre ćwiczenia mogą nie być dla ciebie odpowiednie. Ta zgoda jest niezależna od rezerwacji.</p>
-        <label class="consent"><input type="checkbox" name="health_data_consent" value="Yes" required> <span>Przeczytałem/przeczytałam <a href="privacy.html">politykę prywatności</a> i wyraźnie zgadzam się, by Yoga4U zbierało i wykorzystywało moje informacje o zdrowiu w tych celach.</span></label>
+        <label class="consent"><input type="checkbox" name="health_data_consent" value="Yes" required> <span>Znam treść <a href="privacy.html">polityki prywatności</a> i wyraźnie zgadzam się, by Yoga4U zbierało i wykorzystywało moje informacje o zdrowiu w tych celach.</span></label>
         <div class="two">
           <label>Wpisz imię i nazwisko jako podpis<input name="signature" required></label>
           <label>Data<input name="signed_date" type="date" required></label>
