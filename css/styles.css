@@ -1013,10 +1013,10 @@ footer { margin: clamp(24px, 4vw, 48px) clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw
 .pz-gallery figure:hover img { transform: scale(1.04); }
 .pz-gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; color: #fff; font-size: .9rem; line-height: 1.35; background: linear-gradient(180deg, transparent, rgba(15, 25, 18, .75)); }
 .pzg-wide { aspect-ratio: 21 / 9; }
-.pzg-wide img { object-position: 50% 60%; }
+.pzg-wide img { object-position: 50% 72%; }
 .pzg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2vw, 22px); }
 .pzg-row figure { aspect-ratio: 3 / 4; }
-@media (max-width: 900px) { .pzg-row { grid-template-columns: repeat(2, 1fr); } .pzg-row figure:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; } .pzg-row figure:last-child img { object-position: 50% 35%; } .pzg-wide { aspect-ratio: 4 / 3; } }
+@media (max-width: 900px) { .pzg-row { grid-template-columns: repeat(2, 1fr); } .pzg-row figure:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; } .pzg-wide { aspect-ratio: 4 / 3; } }
 @media print { .pz-gallery { display: none !important; } }
 .poster-page.capture .pz-gallery { display: none; }
 
@@ -1067,3 +1067,19 @@ html.dlg-open { overflow: hidden; }
 .nav .logo img { width: 44px; height: 44px; }
 .nav .btn { white-space: nowrap; }
 @media (max-width: 600px) { .nav .logo img { width: 36px; height: 36px; } }
+
+/* ---------- logo seal on the corner of each card ----------
+   Photos stay clean: the emblem sits in the top right corner of the card's
+   text area, in line with the arrow below it. Under gallery photos it sits
+   at the end of the caption line. */
+.hc-body, .card .c-body, .learn-txt { position: relative; }
+.hc-body::before, .card .c-body::before, .learn-txt::before, .g-item figcaption::after {
+  content: ""; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  background: url("../images/logo.png") center / cover no-repeat;
+}
+.hc-body::before { position: absolute; top: 18px; right: 17px; }
+.card .c-body::before { position: absolute; top: 18px; right: 12px; }
+.card .c-body > .tag, .card .c-body > h3 { margin-right: 46px; }
+.learn-txt::before { position: absolute; top: 0; right: 0; }
+.learn-txt > h3 { padding-right: 52px; }
+.g-item figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
