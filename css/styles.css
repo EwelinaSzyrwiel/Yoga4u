@@ -1208,3 +1208,21 @@ footer .logo b { color: var(--glow); }
   .shop-btn svg { display: none; }
 }
 @media (max-width: 359px) { .nav .theme-btn { display: none; } .nav .logo { font-size: 1.25rem; } .nav .logo img { width: 32px; height: 32px; } }
+/* shop: single-colour item, shown larger */
+.sh-pics.sh-one { grid-template-columns: 1fr; }
+.sh-pic.g-white { background: radial-gradient(circle at 50% 38%, #DCE6C8, #B9CB9C); }
+.sh-pic.g-white .sh-views { max-width: 560px; margin-inline: auto; }
+.sh-pic.g-white .sh-view small { color: #2F3D2C; }
+.sh-pic.g-white figcaption i { border: 1px solid #8A8A76; }
+.sh-info .sh-ask { font-size: 1.4rem; }
+/* shop: yoga props section */
+.sh-sub { max-width: 760px; margin: clamp(48px, 6vw, 84px) 0 28px; }
+.sh-sub h2 { margin-bottom: 14px; }
+.sh-pics.sh-five { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sh-five .sh-pic { flex: 0 0 calc((100% - 24px) / 3); padding-inline: 4px; }
+@media (max-width: 560px) { .sh-five .sh-pic { flex-basis: calc((100% - 12px) / 2); } }
+.sh-views.sh-solo { grid-template-columns: 1fr; }
+.sh-solo .sh-view svg { max-width: 190px; margin-inline: auto; }
+.sh-five .sh-view small { display: block; line-height: 1.25; }
+.sh-solo.sh-set .sh-view svg { max-width: 250px; }
+.sh-price small { font-family: var(--body, inherit); font-size: .95rem; font-weight: 500; }
