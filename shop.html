@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop · Yoga4U</title>
-<meta name="description" content="The Yoga4U collection: T-shirt, strappy top, leggings, linen trousers and hoodies in green and yellow, plus a natural white blouse, with the phoenix and lotus logo.">
+<meta name="description" content="The Yoga4U collection: T-shirt, strappy top, long and short leggings, linen trousers and hoodies in green and yellow, plus a natural white blouse, with the phoenix and lotus logo.">
 <meta name="theme-color" content="#2F5443">
 <link rel="canonical" href="https://yoga4u.uk/shop.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="images/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yoga4U">
 <meta property="og:title" content="Shop · Yoga4U">
-<meta property="og:description" content="The Yoga4U collection: T-shirt, strappy top, leggings, linen trousers and hoodies in green and yellow, plus a natural white blouse, with the phoenix and lotus logo.">
+<meta property="og:description" content="The Yoga4U collection: T-shirt, strappy top, long and short leggings, linen trousers and hoodies in green and yellow, plus a natural white blouse, with the phoenix and lotus logo.">
 <meta property="og:url" content="https://yoga4u.uk/shop.html">
 <meta property="og:image" content="https://yoga4u.uk/images/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,6 +68,7 @@
     <path id="pLeg" d="M106 16C132 22 168 22 194 16L200 58C217 100 213 146 200 192C202 232 191 280 181 330L161 330C157 280 160 214 151 130L149 130C140 214 143 280 139 330L119 330C109 280 98 232 100 192C87 146 83 100 100 58Z"/>
     <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H4M1 0V4" stroke="#fff" stroke-opacity=".16" stroke-width=".7"/><path d="M0 3H4M3 0V4" stroke="#000" stroke-opacity=".08" stroke-width=".7"/></pattern>
     <path id="pLinen" d="M104 20C132 26 168 26 196 20L202 50C222 108 231 216 238 322C214 330 184 331 161 329C160 262 157 200 151 142L149 142C143 200 140 262 139 329C116 331 86 330 62 322C69 216 78 108 98 50Z"/>
+    <path id="pShort" d="M106 16C132 22 168 22 194 16L200 58C212 88 214 122 208 166C190 171 172 172 155 170C154 156 153 142 151 130L149 130C147 142 146 156 145 170C128 172 110 171 92 166C86 122 88 88 100 58Z"/>
     <path id="pHood" d="M104 62C84 66 70 76 62 96C46 150 38 210 34 270L65 276C73 232 82 192 91 160L88 298C130 306 170 306 212 298L209 160C218 192 227 232 235 276L266 270C262 210 254 150 238 96C230 76 216 66 196 62Z"/>
   </defs>
   <symbol id="tee-front" viewBox="0 0 300 340">
@@ -117,14 +118,22 @@
     <g fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.4" stroke-linecap="round"><path d="M100 58C130 67 170 67 200 58M150 65L150 130"/><path d="M118 322L139 322M161 322L182 322" stroke-dasharray="3 3"/></g>
     <g fill="none" stroke="#000" stroke-opacity=".13" stroke-width="4" stroke-linecap="round"><path d="M98 122C112 138 134 140 147 130M202 122C188 138 166 140 153 130M108 206C118 200 126 200 133 206M167 206C174 200 182 200 192 206"/></g>
   </symbol>
+  <symbol id="short-front" viewBox="30 6 240 190">
+    <use href="#pShort" fill="var(--g)"/><use href="#pShort" fill="url(#gSide)"/><use href="#pShort" fill="url(#gDown)"/><path d="M106 16C132 22 168 22 194 16L200 58C170 67 130 67 100 58Z" fill="var(--g2)" fill-opacity=".75"/><g fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.4"><path d="M100 58C130 67 170 67 200 58M150 65L150 130"/><path d="M92 159C110 164 128 165 145 163M155 163C172 165 190 164 208 159" stroke-dasharray="3 3"/></g>
+    <image href="images/logo.png" x="164" y="88" width="34" height="34"/>
+  </symbol>
+  <symbol id="short-back" viewBox="30 6 240 190">
+    <use href="#pShort" fill="var(--g)"/><use href="#pShort" fill="url(#gSide)"/><use href="#pShort" fill="url(#gDown)"/><path d="M106 16C132 22 168 22 194 16L200 58C170 67 130 67 100 58Z" fill="var(--g2)" fill-opacity=".75"/><g fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.4"><path d="M100 58C130 67 170 67 200 58M150 65L150 130"/><path d="M92 159C110 164 128 165 145 163M155 163C172 165 190 164 208 159" stroke-dasharray="3 3"/></g>
+    <path d="M98 116C112 132 134 134 147 124M202 116C188 132 166 134 153 124" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
   <symbol id="linen-front" viewBox="30 6 240 332">
     <use href="#pLinen" fill="var(--g)"/><use href="#pLinen" fill="url(#weave)"/><use href="#pLinen" fill="url(#gSide)"/><use href="#pLinen" fill="url(#gDown)"/><path d="M98 50C130 58 170 58 202 50M150 57L150 142M68 312C92 320 116 321 139 319M161 319C184 321 208 320 232 312" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/><path d="M110 25L107 49M119 26L117 51M128 27L127 53M137 27L136 54M163 27L164 54M172 27L173 53M181 26L183 51M190 25L193 49" stroke="#000" stroke-opacity=".2" stroke-width="1.6" stroke-linecap="round"/><path d="M112 150C106 200 102 250 99 304M126 170C122 215 120 255 118 306M188 150C194 200 198 250 201 304M174 170C178 215 180 255 182 306" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="4" stroke-linecap="round"/>
-    <path d="M91 80H131V122Q111 130 91 122ZM209 80H169V122Q189 130 209 122Z" fill="#fff" fill-opacity=".1" stroke="#000" stroke-opacity=".32" stroke-width="1.4"/><path d="M91 87H131M209 87H169" stroke="#000" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="3 3"/>
-    <image href="images/logo.png" x="176" y="93" width="26" height="26"/>
+    <image href="images/logo.png" x="167" y="88" width="34" height="34"/>
     <g fill="none" stroke="#F6EBCB" stroke-width="3" stroke-linecap="round"><path d="M150 40C138 28 130 38 150 41C170 38 162 28 150 40M149 42C146 58 141 70 142 88M151 42C154 58 160 68 158 84"/></g>
   </symbol>
   <symbol id="linen-back" viewBox="30 6 240 332">
     <use href="#pLinen" fill="var(--g)"/><use href="#pLinen" fill="url(#weave)"/><use href="#pLinen" fill="url(#gSide)"/><use href="#pLinen" fill="url(#gDown)"/><path d="M98 50C130 58 170 58 202 50M150 57L150 142M68 312C92 320 116 321 139 319M161 319C184 321 208 320 232 312" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/><path d="M110 25L107 49M119 26L117 51M128 27L127 53M137 27L136 54M163 27L164 54M172 27L173 53M181 26L183 51M190 25L193 49" stroke="#000" stroke-opacity=".2" stroke-width="1.6" stroke-linecap="round"/><path d="M112 150C106 200 102 250 99 304M126 170C122 215 120 255 118 306M188 150C194 200 198 250 201 304M174 170C178 215 180 255 182 306" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M98 82H138V124Q118 132 98 124ZM202 82H162V124Q182 132 202 124Z" fill="#fff" fill-opacity=".1" stroke="#000" stroke-opacity=".32" stroke-width="1.4"/><path d="M98 89H138M202 89H162" stroke="#000" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="3 3"/>
   </symbol>
   <symbol id="hood-chest" viewBox="0 0 300 340">
     <use href="#pHood" fill="var(--g)"/><use href="#pHood" fill="url(#gSide)"/><use href="#pHood" fill="url(#gDown)"/>
@@ -227,14 +236,27 @@
     </article>
     <article class="sh-item rv">
       <div class="sh-pics">
+        <figure class="sh-pic g-green" style="--g:#3C9560;--g2:#1E5A39"><div class="sh-views"><span class="sh-view"><svg viewBox="0 0 240 190" role="img" aria-label="Short leggings, green, front"><use href="#short-front"/></svg><small>Front</small></span><span class="sh-view"><svg viewBox="0 0 240 190" role="img" aria-label="Short leggings, green, back"><use href="#short-back"/></svg><small>Back</small></span></div><figcaption><i aria-hidden="true"></i>Green</figcaption></figure>
+        <figure class="sh-pic g-yellow" style="--g:#FFD23F;--g2:#B98212"><div class="sh-views"><span class="sh-view"><svg viewBox="0 0 240 190" role="img" aria-label="Short leggings, yellow, front"><use href="#short-front"/></svg><small>Front</small></span><span class="sh-view"><svg viewBox="0 0 240 190" role="img" aria-label="Short leggings, yellow, back"><use href="#short-back"/></svg><small>Back</small></span></div><figcaption><i aria-hidden="true"></i>Yellow</figcaption></figure>
+      </div>
+      <div class="sh-info">
+        <span class="tag">Cotton · logo on the left leg</span>
+        <h3>Short leggings</h3>
+        <p class="sh-price">£40</p>
+        <p>High-waisted cotton leggings that end above the knee, with a wide waistband and the logo on the left thigh, matching the long leggings.</p>
+        <a class="btn" href="https://wa.me/447956898745?text=Hello%20Ewelina%2C%20I%E2%80%99m%20interested%20in%20the%20Yoga4U%20short%20leggings.%20When%20will%20they%20be%20available%2C%20and%20in%20which%20sizes%3F" target="_blank" rel="noopener">Ask about this item <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="sh-item rv">
+      <div class="sh-pics">
         <figure class="sh-pic g-green" style="--g:#3C9560;--g2:#1E5A39"><div class="sh-views"><span class="sh-view"><svg viewBox="0 0 240 332" role="img" aria-label="Linen trousers, green, front"><use href="#linen-front"/></svg><small>Front</small></span><span class="sh-view"><svg viewBox="0 0 240 332" role="img" aria-label="Linen trousers, green, back"><use href="#linen-back"/></svg><small>Back</small></span></div><figcaption><i aria-hidden="true"></i>Green</figcaption></figure>
         <figure class="sh-pic g-yellow" style="--g:#FFD23F;--g2:#B98212"><div class="sh-views"><span class="sh-view"><svg viewBox="0 0 240 332" role="img" aria-label="Linen trousers, yellow, front"><use href="#linen-front"/></svg><small>Front</small></span><span class="sh-view"><svg viewBox="0 0 240 332" role="img" aria-label="Linen trousers, yellow, back"><use href="#linen-back"/></svg><small>Back</small></span></div><figcaption><i aria-hidden="true"></i>Yellow</figcaption></figure>
       </div>
       <div class="sh-info">
-        <span class="tag">Linen · logo on the pocket</span>
+        <span class="tag">Linen · logo on the left leg</span>
         <h3>Linen trousers</h3>
         <p class="sh-price">£55</p>
-        <p>Loose, wide-leg linen trousers with a drawstring waist and two patch pockets. The logo sits on the left pocket.</p>
+        <p>Loose, wide-leg linen trousers with a drawstring waist and two patch pockets on the back. The logo sits on the left thigh, as on the leggings.</p>
         <a class="btn" href="https://wa.me/447956898745?text=Hello%20Ewelina%2C%20I%E2%80%99m%20interested%20in%20the%20Yoga4U%20linen%20trousers.%20When%20will%20they%20be%20available%2C%20and%20in%20which%20sizes%3F" target="_blank" rel="noopener">Ask about this item <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </article>
