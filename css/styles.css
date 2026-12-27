@@ -1221,3 +1221,6 @@ footer .logo b { color: var(--glow); }
 .sh-pics.sh-five { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .sh-five .sh-pic { flex: 0 0 calc((100% - 24px) / 3); padding-inline: 4px; }
 @media (max-width: 560px) { .sh-five .sh-pic { flex-basis: calc((100% - 12px) / 2); } }
+.sh-views.sh-solo { grid-template-columns: 1fr; }
+.sh-solo .sh-view svg { max-width: 190px; margin-inline: auto; }
+.sh-five .sh-view small { display: block; line-height: 1.25; }
