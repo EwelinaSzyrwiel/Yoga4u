@@ -1,22 +1,22 @@
 /* =========================================================
    Yoga4U — main stylesheet
-   Palette: warm linen + deep forest green + clay, calm and natural.
+   Palette from the logo: warm cream + lotus green + phoenix gold.
    Type: Cormorant Garamond (display) + DM Sans (body).
    ========================================================= */
 
 :root {
-  --bg: #F7F3EC;          /* warm linen */
-  --surface: #EFE8DC;     /* sand band */
-  --card: #FFFDF9;
+  --bg: #FBF6E9;          /* warm cream: the glow behind the phoenix */
+  --surface: #EEF3E2;     /* pale sage: the lotus leaves */
+  --card: #FFFEFA;
   --ink: #1E2823;         /* forest ink */
   --muted: #5D665F;
-  --line: #DDD4C6;
+  --line: #DFE0C9;
   --accent: #2F5443;      /* deep sage green */
   --accent-soft: #DCE5DC;
-  --accent-ink: #F7F3EC;
-  --clay: #B0683F;        /* terracotta highlight */
+  --accent-ink: #FBF6E9;
+  --clay: #7F540E;        /* deep phoenix gold, for small labels */
   --glow: #E2AE62;        /* dawn gold */
-  --ph-a: #E9E1D3; --ph-b: #DCD3C2;
+  --ph-a: #EAEBD8; --ph-b: #DADFC4;
 
   --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --body: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -331,6 +331,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--accent); }
 @media (max-width: 520px) { .form .two { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; gap: 2px; } }
 
 /* ---------- footer ---------- */
+.retreats, footer:not(.pz-contact) { --ink: #1F4030; }  /* deep lotus green bands */
 footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 75%, transparent); padding-block: 64px 36px; }
 footer .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid color-mix(in srgb, var(--bg) 14%, transparent); }
 footer .logo { color: var(--bg); margin-bottom: 14px; }
@@ -559,23 +560,23 @@ footer .bottom { display: flex; justify-content: space-between; gap: 16px; flex-
    <head> sets data-theme before the page paints, so there is no flash. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121815;
-  --surface: #19211D;
-  --card: #1E2823;
+  --bg: #12301F;
+  --surface: #183A27;
+  --card: #1D422D;
   --ink: #E9E3D8;
-  --muted: #A3ACA5;
-  --line: #2F3A34;
-  --accent: #8FBBA2;
-  --accent-soft: #22332A;
-  --accent-ink: #0F1512;
-  --clay: #E0956A;
+  --muted: #B4C2B6;
+  --line: #2F5A41;
+  --accent: #9CCBAF;
+  --accent-soft: #24503A;
+  --accent-ink: #0C2316;
+  --clay: #E8BC66;
   --glow: #E8B46C;
-  --ph-a: #1F2924; --ph-b: #27322C;
+  --ph-a: #1D422D; --ph-b: #27523A;
   --shadow: 0 30px 60px -38px rgba(0, 0, 0, .8);
 }
 /* the deep bands (retreats, footer) stay deep, with light text */
 :root[data-theme="dark"] .retreats,
-:root[data-theme="dark"] footer:not(.pz-contact) { --ink: #0B100D; --bg: #ECE6DA; }
+:root[data-theme="dark"] footer:not(.pz-contact) { --ink: #0B2114; --bg: #ECE6DA; }
 /* deep green bands keep gold text readable */
 :root[data-theme="dark"] .tt-card.price,
 :root[data-theme="dark"] .pillars { --accent: #2B4A3B; --accent-ink: #ECE6DA; }
@@ -583,7 +584,7 @@ footer .bottom { display: flex; justify-content: space-between; gap: 16px; flex-
 :root[data-theme="dark"] .legal .draft { background: #3A2A1E; color: #F3D9C2; }
 :root[data-theme="dark"] .ph > img { filter: brightness(.92); }
 /* the Poland poster always looks like the printed poster */
-:root[data-theme="dark"] .poster {
+.poster, :root[data-theme="dark"] .poster {
   --bg: #F7F3EC; --surface: #EFE8DC; --card: #FFFDF9; --ink: #1E2823; --muted: #5D665F;
   --line: #DDD4C6; --accent: #2F5443; --accent-soft: #DCE5DC; --accent-ink: #F7F3EC;
   --clay: #B0683F; --glow: #E2AE62;
@@ -1083,3 +1084,7 @@ html.dlg-open { overflow: hidden; }
 .learn-txt::before { position: absolute; top: 0; right: 0; }
 .learn-txt > h3 { padding-right: 52px; }
 .g-item figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ---------- gold text on the deep green bands ---------- */
+footer .logo b { color: var(--glow); }
+.tt-card.price { --glow: #F0C784; }
