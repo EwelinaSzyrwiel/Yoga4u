@@ -1059,7 +1059,7 @@ html.dlg-open { overflow: hidden; }
 .hc-pic.hc-fit img, .learn-item .ph > img, .card-dlg-ph img { object-fit: contain; object-position: 50% 50%; }
 .hcard:hover .hc-pic.hc-fit img { transform: scale(1.02); }
 /* frames shaped to the photos in each row, so the mat stays slim */
-[aria-labelledby="hg1"] .hc-pic { aspect-ratio: 1080 / 891; }
+[aria-labelledby="hg1"] .hc-pic { aspect-ratio: 1080 / 1168; }
 [aria-labelledby="hg2"] .hc-pic, [aria-labelledby="hg4"] .hc-pic { aspect-ratio: 1 / 1; }
 .card-dlg-ph { aspect-ratio: 1080 / 891; max-height: 56vh; width: 100%; }
 
@@ -1162,3 +1162,8 @@ footer .logo b { color: var(--glow); }
 .pz-strip figure img { aspect-ratio: 3 / 2; }
 @media (min-width: 641px) { .pz-strip { grid-template-columns: repeat(4, 1fr); } .pz-strip figcaption { font-size: 1.6cqw; } }
 @media print { .pz-strip { grid-template-columns: repeat(4, 1fr); } }
+
+/* class cards: whole figure in view, never cut at the feet */
+.card > .ph:has(> img[src*="hatha"], > img[src*="chair-yoga"], > img[src*="vinyasa"], > img[src*="pranayama"]) { aspect-ratio: 1080 / 1168; height: auto; }
+.card-dlg-ph { aspect-ratio: 1080 / 1168; }
+.card-dlg-ph:has(img[src*="pranayama"]) { aspect-ratio: 1080 / 891; }
