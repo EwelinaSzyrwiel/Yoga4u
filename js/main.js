@@ -49,7 +49,7 @@
   let themeBtn = null;
   const applyTheme = t => {
     root.dataset.theme = t;
-    if (metaTheme) metaTheme.content = t === 'dark' ? '#121815' : '#2F5443';
+    if (metaTheme) metaTheme.content = t === 'dark' ? '#12301F' : '#2F5443';
     if (themeBtn) {
       const label = t === 'dark' ? T.light : T.dark;
       themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
