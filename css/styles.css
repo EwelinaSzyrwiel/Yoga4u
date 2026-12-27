@@ -1193,3 +1193,4 @@ footer .logo b { color: var(--glow); }
 /* menu with the Shop link: eight items fit beside the buttons */
 @media (min-width: 1201px) { .links { gap: 24px; } :lang(en) .links { gap: 14px; } :lang(en) .links a { font-size: .91rem; } }
 @media (min-width: 1181px) and (max-width: 1239px) { :lang(en) .links { gap: 14px; } :lang(en) .links a { font-size: .91rem; } :lang(en) .nav .nav-tools .btn { display: none; } }
+.sh-info .sh-price { font-family: var(--display); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--accent); margin: 0 0 14px; }
