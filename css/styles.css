@@ -1157,3 +1157,8 @@ footer .logo b { color: var(--glow); }
 .hero:has(.breath.paused) .offer::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .btn.offer, .btn.offer::after, .offer-row { animation: none; } .btn.offer::after { opacity: .55; } }
 @media (max-width: 640px) { .hero-cta { gap: 20px; } }
+
+/* poster: eight photos, two rows of four (two columns on phones) */
+.pz-strip figure img { aspect-ratio: 3 / 2; }
+@media (min-width: 641px) { .pz-strip { grid-template-columns: repeat(4, 1fr); } .pz-strip figcaption { font-size: 1.6cqw; } }
+@media print { .pz-strip { grid-template-columns: repeat(4, 1fr); } }
