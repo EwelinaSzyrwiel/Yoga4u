@@ -1122,3 +1122,6 @@ footer .logo b { color: var(--glow); }
 /* small gold labels sit on cream so they stay easy to read */
 :root:not([data-theme="dark"]) .eyebrow { background: color-mix(in srgb, var(--card) 72%, transparent); }
 :root:not([data-theme="dark"]) .retreats .eyebrow { background: color-mix(in srgb, currentColor 11%, transparent); }
+
+/* poster: keep the activity labels inside the margin */
+@media (min-width: 641px) { .poster .pz-act { gap: .5cqw; } .poster .pz-act li { padding-inline: .95cqw; font-size: 1.72cqw; } }
