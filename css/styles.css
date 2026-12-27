@@ -1167,3 +1167,29 @@ footer .logo b { color: var(--glow); }
 .card > .ph:has(> img[src*="hatha"], > img[src*="chair-yoga"], > img[src*="vinyasa"], > img[src*="pranayama"]) { aspect-ratio: 1080 / 1168; height: auto; }
 .card-dlg-ph { aspect-ratio: 1080 / 1168; }
 .card-dlg-ph:has(img[src*="pranayama"]) { aspect-ratio: 1080 / 891; }
+
+/* ---------- shop ---------- */
+.shop-defs { position: absolute; }
+.shop { padding-top: 24px; }
+.sh-head { max-width: 760px; margin-bottom: clamp(36px, 5vw, 60px); }
+.sh-head h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 18px; }
+.sh-item { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(14px, 1.8vw, 22px); margin-bottom: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; }
+.sh-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sh-pic { margin: 0; border-radius: 20px; padding: 16px 8px 14px; background: radial-gradient(circle at 50% 38%, #FFFDF5, #EDE8D2); color: #2A3A30; }
+.sh-pic.g-green { --g: #2F6B4A; --g2: #17402B; }
+.sh-pic.g-yellow { --g: #FFD23F; --g2: #B98212; }
+.sh-views { display: grid; grid-template-columns: 1fr 1fr; }
+.sh-view { display: block; text-align: center; min-width: 0; }
+.sh-view svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(40, 45, 25, .22)); }
+.sh-view small { font-size: .75rem; color: #56604F; }
+.sh-pic figcaption { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: .9rem; font-weight: 600; }
+.sh-pic figcaption i { width: 14px; height: 14px; border-radius: 50%; background: var(--g); }
+.sh-info { padding: 8px 14px 8px 0; }
+.sh-info h3 { margin: 10px 0 12px; }
+.sh-info p { color: var(--muted); margin-bottom: 22px; }
+.sh-note { color: var(--muted); font-size: .92rem; max-width: 70ch; }
+@media (max-width: 960px) { .sh-item { grid-template-columns: 1fr; } .sh-info { padding: 4px 8px 12px; } }
+@media (max-width: 560px) { .sh-pics { grid-template-columns: 1fr; } }
+/* menu with the Shop link: eight items fit beside the buttons */
+@media (min-width: 1201px) { .links { gap: 24px; } :lang(en) .links { gap: 14px; } :lang(en) .links a { font-size: .91rem; } }
+@media (min-width: 1181px) and (max-width: 1239px) { :lang(en) .links { gap: 14px; } :lang(en) .links a { font-size: .91rem; } :lang(en) .nav .nav-tools .btn { display: none; } }
