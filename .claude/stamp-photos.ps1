@@ -1,7 +1,7 @@
 # Puts the small round Yoga4U phoenix stamp on photos (overwrites the files).
 # Run ONCE per new photo, always on an unstamped original:
 #   powershell -ExecutionPolicy Bypass -File .claude/stamp-photos.ps1 images/new.jpg
-# -X / -Y: centre of the stamp as a fraction of width / height (default: bottom right corner).
+# -X / -Y: centre of the stamp as a fraction of width / height (default: top right corner).
 param([Parameter(Mandatory)][string]$Path, [double]$X = -1, [double]$Y = -1, [double]$Size = 0.13)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -18,7 +18,7 @@ $g.DrawImage($src, [Drawing.Rectangle]::new(0, 0, $w, $h), 0, 0, $w, $h, 'Pixel'
 $d = [int]([Math]::Min($w, $h) * $Size)
 $margin = $d * 0.25
 $cx = if ($X -ge 0) { $w * $X } else { $w - $margin - $d / 2 }
-$cy = if ($Y -ge 0) { $h * $Y } else { $h - $margin - $d / 2 }
+$cy = if ($Y -ge 0) { $h * $Y } else { $margin + $d / 2 }
 $left = [single]($cx - $d / 2); $top = [single]($cy - $d / 2)
 
 # emblem from the business card: circle centred on 462,395 with radius 365

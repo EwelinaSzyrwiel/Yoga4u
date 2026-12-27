@@ -20,7 +20,7 @@ terms.html        Booking, cancellation and safety terms
 css/styles.css    All styling (colours and fonts are set at the top)
 js/main.js        Menu, breathing guide, retreat tabs, gallery, contact form
 images/           Photos (see images/README.md for file names and sizes)
-favicon.svg       Browser tab icon
+favicon.png       Browser tab icon (business card emblem)
 ```
 
 ## Preview locally

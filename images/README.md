@@ -19,7 +19,7 @@ Tip: export as JPG, longest side about 1600–2000px, under ~400 KB each (use sq
 
 ## Logo stamp
 
-Every photo carries a small round Yoga4U phoenix stamp. For a new photo, run this once on the original (it overwrites the file):
+Every photo carries a small round Yoga4U phoenix stamp at the top. For a new photo, run this once on the original (it overwrites the file):
 
 `powershell -ExecutionPolicy Bypass -File .claude/stamp-photos.ps1 images/new-photo.jpg`
 
